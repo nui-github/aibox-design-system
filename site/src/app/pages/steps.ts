@@ -47,9 +47,9 @@ const IMPORTS = `import { NzStepsModule } from 'ng-zorro-antd/steps';
       </div>
     </app-demo>
 
-    <app-demo title="Size และ Dot" description="ไม่ใส่ nzSize = ไอคอน 32px (Basic Default) · nzProgressDot = จุด 8px (ขั้นปัจจุบัน 10px) · แบบจุดไม่มีใน Figma (master ไม่มี layout ของแถวแบบจุด) เป็นการอนุมานของ override รอ designer ออกแบบ · แถวแนวนอนจัดจุดให้อยู่กลางข้อความ และความกว้างของแต่ละขั้นย่อตามจอ (สูงสุด 140px) ลอง resize หน้าต่างหรือเปิดบนมือถือ" [code]="size" [ts]="imports">
+    <app-demo title="Size และ Dot" description="ไม่ใส่ nzSize = ไอคอน 32px (Basic Default) · ไม่ต้องใส่ nzLabelPlacement ข้อความอยู่ใต้ไอคอนเสมอ (Figma ไม่มีแบบข้อความข้างไอคอน) · nzProgressDot = จุด 8px (ขั้นปัจจุบัน 10px) · แบบจุดไม่มีใน Figma (master ไม่มี layout ของแถวแบบจุด) เป็นการอนุมานของ override รอ designer ออกแบบ · แถวแนวนอนจัดจุดให้อยู่กลางข้อความ และความกว้างของแต่ละขั้นย่อตามจอ (สูงสุด 140px) ลอง resize หน้าต่างหรือเปิดบนมือถือ" [code]="size" [ts]="imports">
       <div class="box stack">
-        <nz-steps nzLabelPlacement="vertical" [nzCurrent]="1">
+        <nz-steps [nzCurrent]="1">
           <nz-step nzTitle="Finished" nzDescription="This is a description."></nz-step>
           <nz-step nzTitle="In Progress" nzDescription="This is a description."></nz-step>
           <nz-step nzTitle="Waiting" nzDescription="This is a description."></nz-step>
@@ -76,7 +76,7 @@ export class StepsPage {
   protected readonly error = `<nz-step nzTitle="Error" nzDescription="..." nzStatus="error"></nz-step>`;
   protected readonly vertical = `<nz-steps nzSize="small" nzDirection="vertical" [nzCurrent]="1">...</nz-steps>`;
   protected readonly size = `<!-- 32px icons -->
-<nz-steps nzLabelPlacement="vertical" [nzCurrent]="1">...</nz-steps>
+<nz-steps [nzCurrent]="1">...</nz-steps>
 
 <!-- dots -->
 <nz-steps nzProgressDot nzLabelPlacement="vertical" [nzCurrent]="1">...</nz-steps>`;
