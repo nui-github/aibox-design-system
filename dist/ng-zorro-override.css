@@ -1,4 +1,4 @@
-/* aibox-design-system v0.62.0 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.62.1 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
 
@@ -5355,6 +5355,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
 .ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item {
   flex: 1;
   padding: 0;
+  white-space: normal; /* ng-zorro sets nowrap without nzLabelPlacement="vertical", so long titles pushed the row wider than its container */
   overflow: visible;
 }
 .ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container {
