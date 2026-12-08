@@ -26,9 +26,9 @@ import { NzSwitchModule } from 'ng-zorro-antd/switch';
       <nz-switch nzDisabled [ngModel]="true" />
     </app-demo>
 
-    <app-demo title="Mobile (50×25)" description="class aibox-switch-mobile บน nz-switch" [code]="mobile" [ts]="imports">
-      <nz-switch class="aibox-switch-mobile" [ngModel]="false" />
-      <nz-switch class="aibox-switch-mobile" [ngModel]="true" />
+    <app-demo title="Mobile (50×25)" description="class aibox-switch-icons aibox-switch-mobile บน nz-switch (Mobile มีเฉพาะแบบมี icon; aibox-switch-mobile ตัวเดียวไม่มีผล ถ้าไม่ต้องการ icon ใช้ aibox-switch-ios)" [code]="mobile" [ts]="imports">
+      <nz-switch class="aibox-switch-icons aibox-switch-mobile" [ngModel]="false" />
+      <nz-switch class="aibox-switch-icons aibox-switch-mobile" [ngModel]="true" />
     </app-demo>
 
     <app-demo title="iOS (51×31)" description="class aibox-switch-ios บน nz-switch" [code]="ios" [ts]="imports">
@@ -55,7 +55,7 @@ export class SwitchPage {
   protected readonly imports = IMPORTS;
   protected readonly desktop = `<nz-switch [(ngModel)]="on" />
 <nz-switch nzDisabled [ngModel]="true" />`;
-  protected readonly mobile = `<nz-switch class="aibox-switch-mobile" [(ngModel)]="on" />`;
+  protected readonly mobile = `<nz-switch class="aibox-switch-icons aibox-switch-mobile" [(ngModel)]="on" />`;
   protected readonly ios = `<nz-switch class="aibox-switch-ios" [(ngModel)]="on" />`;
   protected readonly icons = `<nz-switch class="aibox-switch-icons" [(ngModel)]="on" />
 <nz-switch class="aibox-switch-icons aibox-switch-mobile" [(ngModel)]="on" />`;

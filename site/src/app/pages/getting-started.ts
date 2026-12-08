@@ -133,7 +133,7 @@ export class GettingStarted {
   <link rel="stylesheet" href="${CDN}/ng-zorro-override.css">
 </body>`;
   protected readonly angularJson = `"styles": [
-  "node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
+  "node_modules/ng-zorro-antd/ng-zorro-antd.variable.min.css",
   "src/styles/aibox/tokens.css",
   "src/styles/aibox/ng-zorro-override.css",
   "src/styles.css"
@@ -168,7 +168,7 @@ providers: [
     ['aibox-sm / aibox-lg', 'nz-checkbox, nz-radio (label)', 'ขนาด small / large'],
     ['aibox-error', 'nz-checkbox, nz-radio (label)', 'สถานะ error'],
     ['aibox-multiple', 'nz-checkbox ที่ checked', 'กล่องน้ำเงินมีขีดกลาง'],
-    ['aibox-switch-mobile', 'nz-switch', 'ขนาด 50×25'],
+    ['aibox-switch-mobile', 'nz-switch (คู่กับ aibox-switch-icons)', 'ขนาด 50×25 ใช้ได้เฉพาะคู่กับ aibox-switch-icons (ใช้ตัวเดียวไม่มีผล)'],
     ['aibox-switch-ios', 'nz-switch', 'สไตล์ iOS 51×31'],
     ['aibox-switch-icons', 'nz-switch', 'ไอคอน ✓ / ✕ ในราง'],
     ['aibox-tag-solid', 'nz-tag', 'พื้นเข้ม ตัวอักษรขาว (ใช้กับสีสถานะ; tag สีเทา draft ไม่มีแบบเข้ม)'],
@@ -184,6 +184,16 @@ providers: [
     ['aibox-select-scroll', 'nz-select nzMode="multiple"', 'กล่องสูงสุด 420px แล้วเลื่อน (scrollbar 4px ตาม Figma) ปรับความสูงด้วย style="--_select-max-h: 340px"'],
     ['aibox-dropdown-popover', 'nz-menu ใน nz-dropdown', 'หน้าตา popover submenu (Figma Popover): พื้นขาว มุม 8 แถว 14/24 หัวข้อกลุ่มพื้นเทา · ไม่ใส่ = เมนูของการกระทำ'],
     ['aibox-dropdown-actions', 'nz-menu ใน nz-dropdown', 'ชื่อเดิม ใส่หรือไม่ใส่ก็เหมือนกัน (เมนูของการกระทำเป็นค่าเริ่มต้นตั้งแต่ v0.58.0)'],
+    ['aibox-btn-icon', 'nz-button (ปุ่มเฉพาะ icon)', 'ปุ่ม icon-only 32px ไม่มีพื้น; ขนาด aibox-btn-icon-2xs / -xs / -md / -lg (16 / 20 / 40 / 48)'],
+    ['aibox-form-label-action', 'ตัวห่อใน nz-form-label', 'label + ลิงก์ / ปุ่มด้านขวา (label ตัดบรรทัดได้)'],
+    ['aibox-form-label-button', 'ปุ่มใน nz-form-label', 'ปุ่มข้อความสูง 24 ชิดขวาของแถว label'],
+    ['aibox-form-disabled', 'nz-form-item', 'label และข้อความช่วยเป็นสี text/disable'],
+    ['aibox-required', 'nz-form-label / nz-checkbox', 'ดอกจันสีแดงนำหน้าข้อความ'],
+    ['aibox-th-required', 'th ใน nz-table', 'ดอกจันสีแดงท้ายหัวคอลัมน์ที่จำเป็น'],
+    ['aibox-table-actions', 'td ใน nz-table', 'กลุ่มปุ่มการกระทำในแถว ห่างกัน 8px'],
+    ['aibox-empty-icon', 'nz-empty (nzNotFoundImage)', 'icon ในกล่อง 64px แทนภาพ empty'],
+    ['aibx-tooltip--xsmall', 'nzTooltipOverlayClassName', 'tooltip เล็ก padding 2/8 ข้อความ 12/16'],
+    ['aibx-text-*', 'ข้อความทั่วไป', 'class ตัวอักษรตาม Text style ของ Figma (heading / body / caption × regular / medium / bold) ฟอนต์ 35 แบบตาม aibox-ui'],
     ['aibox-menu-icon', 'icon ในแถว nz-menu-item', 'กล่อง 20px สี text/icon-default นำหน้าข้อความในเมนูของการกระทำ'],
     ['aibox-tag-xs / -md / -lg', 'nz-tag', 'ขนาด 2xsmall / medium / large'],
     ['aibox-badge-sm / aibox-badge-lg', 'nz-badge', 'ขนาด small / large (Medium เป็นค่าเริ่มต้น)'],

@@ -6,7 +6,7 @@ const override = await readFile('dist/ng-zorro-override.css', 'utf8');
 const defined = new Set([...tokens.matchAll(/(--aibox-[\w-]+)\s*:/g)].map(m => m[1]));
 const used = new Set([...override.matchAll(/var\((--aibox-[\w-]+)/g)].map(m => m[1]));
 // set by the app at runtime, not design tokens
-const runtimeVars = new Set(['--aibox-time-field-width']);
+const runtimeVars = new Set(['--aibox-time-field-width', '--aibox-select-max-h', '--aibox-select-max-h-list', '--aibox-dialog-max-height']);
 const errors = [];
 for (const v of used) if (!defined.has(v) && !runtimeVars.has(v)) errors.push(`undefined token: ${v}`);
 const stripped = override.replace(/\/\*[\s\S]*?\*\//g, '');
