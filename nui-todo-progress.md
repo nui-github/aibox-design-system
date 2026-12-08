@@ -36,3 +36,25 @@ Baseline v0.56.3 (main 1929d84). Harness: cmp.mjs (aibox-css dist vs aibox-ui-0.
 - [x] N38 · dropdown menu of actions is the default; popover look behind aibox-dropdown-popover; aibox-menu-icon
 - [x] N39 · steps dot: aibox-ui layout (10px box, dot 8 / current 10, halves of the line, content width 100%); v0.56.3 --_cw rules removed
 - [x] N43 · pagination max 3 page buttons
+- [x] N40 · classes without Font Awesome ported: aibox-form-disabled, aibox-form-label-action / -button, aibox-required, aibox-btn-icon(+sizes), aibox-empty-icon, aibx-tooltip--xsmall, aibox-th-required, aibox-table-actions (aibox-status-icon*, aibox-th-info, aibx-filter-select* wait for the FA batch)
+- [x] N42 · body 14/24 + ant-* font-family
+- [x] N44–N48 · date picker range wrapper, Today bar hidden, extra footer, body padding, header gap, footer padding (dpt footer 56 kept: Figma)
+- [x] N49/N50 · verified already correct (label padding 375 / 1440, explain min-height 0)
+- [x] N51 · select option rows with icon + title + description (74 / 62)
+- [x] N52 · tag-xs padding (v0.58.0)
+- [x] N53 · N57 · --ant-* variables on html (needs ng-zorro-antd.variable.min.css)
+- [x] N54 · divider colour gray-200, dashed pattern, margin 0 (bands keep margin)
+- [x] N55 · multiple-select mirror input
+- [x] N56 · input prefix icon 16px box / 12px glyph and state colours (FA glyph waits)
+- [x] N58 · modal max-height + scrolling body, 4px scrollbar
+- [x] N59 · confirm width 400 (40px icon box waits for FA)
+- [x] N60 · select-scroll as aibox-ui (--aibox-select-max-h / -list)
+- [x] N61 · disabled day / time cells
+- [x] N62 · textarea rows / heights
+- [x] N63 · aibx-text-* (35 classes)
+- [x] N64 · input / picker transition 0.2s
+- [x] N65 · tag-checkable icon
+- [x] N66 · tooltip min size, dropdown width rule removed, cursors, tag ellipsis
+- [x] N67/N68 · disabled option icon / description colours
+- [x] N69 · form label wraps
+- [x] N70 · switch mobile needs aibox-switch-icons
