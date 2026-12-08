@@ -50,7 +50,7 @@ import { relevantCss } from './css-rules';
   styles: `
     .demo { background: var(--aibox-color-bg-primary); border: 1px solid var(--aibox-color-border-primary); border-radius: var(--aibox-radius-2); margin-bottom: var(--aibox-spacing-4); overflow: hidden; }
     .demo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--aibox-spacing-3); padding: var(--aibox-spacing-3) var(--aibox-spacing-4); border-bottom: 1px solid var(--aibox-color-border-primary); }
-    .demo-head p { color: var(--aibox-color-text-secondary); margin-top: var(--aibox-spacing-1); }
+    .demo-head p { color: var(--aibox-color-text-secondary); margin-top: var(--aibox-spacing-1); overflow-wrap: anywhere; }
     .demo-stage { padding: var(--aibox-spacing-5) var(--aibox-spacing-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--aibox-spacing-3); }
     .demo-note { margin: 0; color: var(--aibox-color-text-secondary); display: flex; align-items: center; flex-wrap: wrap; gap: var(--aibox-spacing-2); }
     .demo-code { display: grid; gap: var(--aibox-spacing-3); padding: var(--aibox-spacing-3) var(--aibox-spacing-4) var(--aibox-spacing-4); border-top: 1px solid var(--aibox-color-border-primary); background: var(--aibox-color-bg-secondary); }
