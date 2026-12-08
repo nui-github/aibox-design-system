@@ -35,6 +35,27 @@ body {
   letter-spacing: var(--_form-ls);
   color: var(--aibox-color-text-secondary);
 }
+/* Label above the field is the default (Figma draws every field that way): a form item that is not horizontal stacks label and control full width,
+   with or without nz-form nzLayout="vertical" */
+.ant-form-item:not(.ant-form-item-horizontal) {
+  align-content: flex-start;
+}
+.ant-form-item:not(.ant-form-item-horizontal) > .ant-form-item-label,
+.ant-form-item:not(.ant-form-item-horizontal) > .ant-form-item-control {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+.ant-form-item.ant-form-item:not(.ant-form-item-horizontal) .ant-form-item-label.ant-form-item-label {
+  padding: 0 0 var(--aibox-spacing-1);
+  overflow: visible;
+  font-size: var(--_form-fs);
+  line-height: var(--_form-lh);
+  text-align: start;
+  white-space: normal; /* a label longer than the field wraps instead of being cut */
+}
+.ant-form-item.ant-form-item:not(.ant-form-item-horizontal) .ant-form-item-label.ant-form-item-label > label {
+  display: inline;
+}
 /* Label above the field (nzLayout="vertical", or a label that wraps above): 4px to the box, as in Figma (ng-zorro: 8px)
    (the box line height follows the label so the 22px label does not sit in a 23px line) */
 .ant-form-vertical .ant-form-item:not(.ant-form-item-horizontal) .ant-form-item-label,
@@ -352,8 +373,8 @@ textarea.ant-input.ant-input-disabled {
 }
 
 /* Assistive text (nzExtra) and the error line (nzErrorTip) under a field */
-.ant-form-item-extra,
-.ant-form-item-explain {
+.ant-form-item .ant-form-item-extra,
+.ant-form-item .ant-form-item-explain {
   margin-top: var(--aibox-spacing-1);
   min-height: 0;
   font-family: var(--aibox-font-family-heading-and-body);
@@ -710,6 +731,26 @@ a.ant-btn.aibox-btn-xs {
    1 : 1.25 : 1.5). The ring is an inset box-shadow because browsers round border widths down to whole
    pixels. The check mark is an approximation of the icon.
    --------------------------------------------------------------------------- */
+
+/* Label text (Figma selection-list 1:5493): body/regular 14/24, 0.18 letter-spacing, text/primary; the 8px between the frame and the text is on the
+   left of the text only (ng-zorro adds 8px on both sides); a disabled control has text/disable text */
+.ant-checkbox-wrapper,
+.ant-radio-wrapper {
+  font-family: var(--aibox-font-family-heading-and-body);
+  font-size: var(--aibox-typography-body-body-regular-font-size);
+  font-weight: var(--aibox-typography-body-body-regular-font-weight);
+  line-height: var(--aibox-typography-body-body-regular-line-height);
+  letter-spacing: var(--aibox-typography-body-body-regular-letter-spacing);
+  color: var(--aibox-color-text-primary);
+}
+.ant-checkbox + span,
+.ant-radio + span {
+  padding-inline: var(--aibox-spacing-2) 0;
+}
+.ant-checkbox-wrapper .ant-checkbox.ant-checkbox-disabled + span,
+.ant-radio-wrapper .ant-radio.ant-radio-disabled + span {
+  color: var(--aibox-color-text-disable);
+}
 
 /* Variables, default size = Figma medium */
 .ant-checkbox-wrapper,
@@ -1504,7 +1545,7 @@ a.ant-btn.aibox-btn-xs {
   color: var(--_fg);
   background: var(--_bg);
   border: 0;
-  border-radius: var(--aibox-radius-20);
+  border-radius: var(--aibox-radius-2); /* Figma tag/status default style=square (radius 4); aibox-tag-round for the capsule */
 }
 .ant-tag,
 .ant-tag a,
@@ -1518,7 +1559,7 @@ a.ant-btn.aibox-btn-xs {
   border-radius: var(--aibox-radius-2);
 }
 .ant-tag.aibox-tag-xs {
-  padding: 1px var(--aibox-spacing-2);
+  padding: 2px var(--aibox-spacing-2) 0; /* aibox-ui 0.1.12: text 1px lower, same 20px box */
   font-size: var(--aibox-typography-component-xs-font-size);
   letter-spacing: var(--aibox-typography-component-xs-letter-spacing);
 }
@@ -1626,6 +1667,11 @@ a.ant-btn.aibox-btn-xs {
   height: 24px;
 }
 .aibox-tag-avatar .anticon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
   margin: 0;
   color: inherit;
   font-size: 12px;
@@ -1962,47 +2008,96 @@ a.ant-btn.aibox-btn-xs {
   color: var(--aibox-color-button-base-text-disable);
   cursor: not-allowed;
 }
-.ant-pagination .ant-pagination-options {
-  margin: 0 0 0 var(--aibox-spacing-3);
-  vertical-align: baseline;
+/* Page numbers (Figma pagination 3451:10970): at most three, the current page and its neighbours, and no "..." jump buttons */
+.ant-pagination .ant-pagination-item,
+.ant-pagination .ant-pagination-jump-prev,
+.ant-pagination .ant-pagination-jump-next {
+  display: none;
 }
-/* Size changer: Figma shows a borderless text button ("10" 12/16 medium + a 10px chevron) */
-.ant-pagination .ant-pagination-options-size-changer.ant-select {
-  --_ring: transparent;
-  --_outer: transparent;
-  --_bg: transparent;
-  --_fg: var(--aibox-color-button-texted-subsidiary-text-default);
-  --_icon: var(--aibox-color-text-icon-default);
-  --_h: 24px;
-  --_px: 0px;
-  --_fs: var(--aibox-typography-button-xs-font-size);
-  --_lh: var(--aibox-typography-button-xs-line-height);
-  --_ls: var(--aibox-typography-button-xs-letter-spacing);
-  width: auto;
-  font-size: var(--_fs);
-  font-weight: var(--aibox-typography-button-xs-font-weight);
+.ant-pagination .ant-pagination-item.ant-pagination-item-active,
+.ant-pagination .ant-pagination-item-active + .ant-pagination-item,
+.ant-pagination .ant-pagination-item:has(+ .ant-pagination-item-active),
+.ant-pagination .ant-pagination-prev + .ant-pagination-item-active + .ant-pagination-item + .ant-pagination-item,
+.ant-pagination .ant-pagination-item:has(+ .ant-pagination-item + .ant-pagination-item-active + .ant-pagination-next) {
+  display: inline-flex;
 }
-/* repeated class: ant and the Select block above size the item at higher specificity */
-.ant-pagination .ant-pagination-options-size-changer.ant-select.ant-select.ant-select.ant-select .ant-select-selection-item {
-  padding-inline-end: 14px;
-  font-size: var(--_fs);
-  font-weight: var(--aibox-typography-button-xs-font-weight);
-}
-/* ng-zorro-antd 18 / 19 render the text as a bare " 10 / page " (spaces around it); one space stayed in the width, 3.2px wider than on 20+,
-   which wrap it in a <span>. A flex item drops the spaces; items with a <span> (20+) are left alone. */
-.ant-pagination .ant-pagination-options-size-changer.ant-select .ant-select-selection-item:not(:has(> span)) {
+
+/* Pagination with the page size outside it (Figma "แสดง: [10 v] รายการ/หน้า", select 24 x 31): wrapper aibox-pagination around nz-pagination and
+   aibox-pagination-size (label, a nz-select.aibox-pagination-select, label). nzShowSizeChanger is the ordinary Select look (as in aibox-ui). */
+.aibox-pagination {
+  font-family: var(--aibox-font-family-heading-and-body);
+  font-size: var(--aibox-font-size-body-body);
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.18px;
   display: flex;
+  gap: var(--aibox-spacing-4);
+  align-items: center;
+  min-height: 32px;
+  color: var(--aibox-color-text-secondary);
 }
-.ant-pagination .ant-pagination-options-size-changer.ant-select .ant-select-arrow {
-  right: 0;
-  width: 10px;
-  height: 10px;
-  margin-top: -5px;
+.aibox-pagination > .ant-pagination,
+.aibox-pagination > nz-pagination {
+  flex: 1;
+  min-width: 0;
+}
+.aibox-pagination-size {
+  font-family: var(--aibox-font-family-heading-and-body);
+  font-size: var(--aibox-font-size-body-body);
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0.18px;
+  display: flex;
+  flex: none;
+  gap: var(--aibox-spacing-1);
+  align-items: center;
+  color: var(--aibox-color-text-secondary);
+  white-space: nowrap;
+}
+.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input) {
+  font-family: var(--aibox-font-family-heading-and-body);
+  font-size: var(--aibox-font-size-additional-xs);
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  width: auto;
+  height: 24px;
+  color: var(--aibox-color-button-texted-subsidiary-text-default);
+}
+.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input) .ant-select-selector {
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--aibox-radius-1);
+  background: transparent;
+  box-shadow: none;
+}
+.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input) .ant-select-selector .ant-select-selection-item {
+  padding: var(--aibox-spacing-1) 16px var(--aibox-spacing-1) 0;
+  color: var(--aibox-color-button-texted-subsidiary-text-default);
+  font: inherit;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  line-height: 16px;
+}
+.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input) .ant-select-selector .ant-select-selection-wrap::after {
+  width: 0;
+  padding: 0;
+  line-height: 16px;
+}
+.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input) .ant-select-arrow {
+  inset-inline-end: 0;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  color: var(--aibox-color-text-icon-default);
   font-size: 10px;
 }
-.ant-pagination .ant-pagination-options-size-changer.ant-select .ant-select-arrow .anticon,
-.ant-pagination .ant-pagination-options-size-changer.ant-select .ant-select-arrow svg {
-  font-size: 10px;
+.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input).ant-select-focused .ant-select-selector, .ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.aibox-pagination-select.ant-select-single:not(.ant-select-customize-input).ant-select-open .ant-select-selector {
+  border: 0;
+  box-shadow: none;
+  outline: 2px solid var(--aibox-color-state-form-active-outer);
+  outline-offset: 2px;
 }
 
 /* Tab. Source: Figma "i-BOX Design System" > Tab page (4033:17725): tab / Tab Button (card style, 4034:247, 5034:931),
@@ -2109,28 +2204,36 @@ a.ant-btn.aibox-btn-xs {
 }
 /* Dot icon (Figma "circle", 12px, 8px gap) and the status icons; the colour follows the tab text */
 .aibox-tab-icon {
-  display: inline-block;
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin: 0 var(--aibox-spacing-2) 0 0;
+  vertical-align: middle;
+}
+.aibox-tab-icon::before {
+  display: block;
   width: 12px;
   height: 12px;
-  margin: 2px 10px 2px 2px;
-  vertical-align: middle;
   border-radius: 50%;
   background-color: currentcolor;
+  content: '';
 }
-.aibox-tab-icon.aibox-tab-icon-error,
-.aibox-tab-icon.aibox-tab-icon-success {
+.aibox-tab-icon.aibox-tab-icon-error::before,
+.aibox-tab-icon.aibox-tab-icon-success::before {
   border-radius: 0;
   -webkit-mask: var(--_glyph) center / 100% 100% no-repeat;
   mask: var(--_glyph) center / 100% 100% no-repeat;
 }
 .aibox-tab-icon.aibox-tab-icon-error {
   --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 100 16A8 8 0 008 0zM7.2 3.4h1.6v5.4H7.2V3.4zM8 12.8a1 1 0 110-2 1 1 0 010 2z'/%3E%3C/svg%3E");
-  background-color: var(--aibox-color-text-status-error-100);
+  color: var(--aibox-color-text-status-error-100);
 }
 .aibox-tab-icon.aibox-tab-icon-success {
   --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 0a8 8 0 100 16A8 8 0 008 0zM11.9 5.2L7 10.6 4 7.7l1.1-1.1L7 8.4l3.8-4.3 1.1 1.1z'/%3E%3C/svg%3E");
-  background-color: var(--aibox-color-text-status-success-200);
+  color: var(--aibox-color-text-status-success-200);
 }
 
 /* Tooltip. Source: Figma "i-BOX Design System" > Tooltip page (1145:1134): tooltip (1145:1157, all placements) and tooltip-themed (1145:1219).
@@ -2455,7 +2558,7 @@ a.ant-btn.aibox-btn-xs {
      status success / info / warning / error   nzType="success" / "info" / "warning" / "error" (fill bg/status/*-100)
      icon (20px outlined circle)               nzShowIcon (the filled ng-zorro glyph is replaced by an outlined one drawn with CSS)
      Close button yes / no                     nzCloseable / default
-     shadow=yes (raised, floats over content)  class "aibox-alert-shadow" (shadow raise-modal); no = flat (the default)
+     shadow=yes (raised, floats over content)  the default (shadow raise-modal); no = class "aibox-alert-flat"
      type=padding (16px inset on both sides)   class "aibox-alert-inset"; full-width = the default
    Text is 16/26 text/primary, padding 8 12, radius 4, no border. Not covered: the description layout (nzDescription), banner
    mode, the snackbar and message-bar frames of the same page (nz-message). */
@@ -2472,6 +2575,11 @@ a.ant-btn.aibox-btn-xs {
   line-height: var(--aibox-typography-body-body-lg-regular-line-height);
   letter-spacing: var(--aibox-typography-body-body-lg-regular-letter-spacing);
   color: var(--aibox-color-text-primary);
+  box-shadow: var(--aibox-shadow-base-raise-modal); /* Figma alert-bar shadow=yes is the first variant; aibox-alert-flat removes it */
+}
+.ant-alert.aibox-alert-flat,
+.aibox-alert-flat .ant-alert {
+  box-shadow: none;
 }
 .ant-alert.ant-alert-success {
   --_bg: var(--aibox-color-bg-status-success-100);
@@ -2668,6 +2776,7 @@ nz-alert.aibox-alert-inset {
   --_ic: var(--aibox-color-main);
   position: relative;
   justify-content: center;
+  box-shadow: none;
   padding: var(--aibox-spacing-2) 40px;
   font-size: var(--aibox-typography-body-body-regular-font-size);
   line-height: var(--aibox-typography-body-body-regular-line-height);
@@ -2702,7 +2811,7 @@ nz-alert.aibox-alert-inset {
 .aibox-alert-bar-left .ant-alert,
 .ant-alert.aibox-alert-bar-left {
   justify-content: flex-start;
-  padding-inline-start: var(--aibox-spacing-3);
+  padding-inline-start: var(--aibox-spacing-4);
 }
 nz-alert.aibox-alert-bar {
   display: block;
@@ -2975,7 +3084,7 @@ nz-alert.aibox-alert-bar {
   color: inherit;
 }
 
-/* Dropdown menu (popover submenu). Source: Figma "i-BOX Design System" > Popover page (1345:521): popover-submenu 1346:1427
+/* Dropdown menu, popover look (class aibox-dropdown-popover on the <ul nz-menu>; the default is the menu of actions below). Source: Figma "i-BOX Design System" > Popover page (1345:521): popover-submenu 1346:1427
    (position right / bottom, section yes / no). The plain popover (1346:1149) in the same page is the stock Ant Design one
    and is not overridden.
    Mapping (nz-dropdown with a menu):
@@ -2998,7 +3107,7 @@ nz-alert.aibox-alert-bar {
   margin-top: var(--aibox-spacing-1);
   margin-bottom: var(--aibox-spacing-1);
 }
-.ant-dropdown .ant-dropdown-menu {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover {
   padding: 0;
   overflow: hidden;
   border-radius: var(--aibox-radius-3);
@@ -3006,30 +3115,30 @@ nz-alert.aibox-alert-bar {
   box-shadow: var(--aibox-shadow-base-popover);
   font-family: var(--aibox-font-family-heading-and-body);
 }
-.ant-dropdown .ant-dropdown-menu-item,
-.ant-dropdown .ant-dropdown-menu-submenu-title {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item,
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-submenu-title {
   padding: var(--aibox-spacing-2) var(--aibox-spacing-8);
   color: var(--aibox-color-button-contained-subsidiary-text-default);
   font-size: var(--aibox-typography-body-body-regular-font-size);
   line-height: var(--aibox-typography-body-body-regular-line-height);
   letter-spacing: var(--aibox-typography-body-body-regular-letter-spacing);
 }
-.ant-dropdown .ant-dropdown-menu-item:hover,
-.ant-dropdown .ant-dropdown-menu-item.ant-dropdown-menu-item-active {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item:hover,
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item.ant-dropdown-menu-item-active {
   background: var(--aibox-color-bg-secondary);
 }
-.ant-dropdown .ant-dropdown-menu-item.ant-dropdown-menu-item-selected,
-.ant-dropdown .ant-dropdown-menu-item.ant-dropdown-menu-item-selected:hover {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item.ant-dropdown-menu-item-selected,
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item.ant-dropdown-menu-item-selected:hover {
   background: transparent;
   color: var(--aibox-color-main);
 }
-.ant-dropdown .ant-dropdown-menu > .ant-dropdown-menu-item:first-child {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover > .ant-dropdown-menu-item:first-child {
   padding-top: var(--aibox-spacing-4);
 }
-.ant-dropdown .ant-dropdown-menu > .ant-dropdown-menu-item:last-child {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover > .ant-dropdown-menu-item:last-child {
   padding-bottom: var(--aibox-spacing-4);
 }
-.ant-dropdown .ant-dropdown-menu-item-group-title {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item-group-title {
   padding: var(--aibox-spacing-2) var(--aibox-spacing-4);
   background: var(--aibox-dropdown-section-bg);
   color: var(--aibox-color-button-outline-subsidiary-border-default);
@@ -3038,33 +3147,34 @@ nz-alert.aibox-alert-bar {
   line-height: var(--aibox-typography-caption-caption-bold-line-height);
   letter-spacing: var(--aibox-typography-caption-caption-bold-letter-spacing);
 }
-.ant-dropdown .ant-dropdown-menu > .ant-dropdown-menu-item-group:first-child > .ant-dropdown-menu-item-group-title {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover > .ant-dropdown-menu-item-group:first-child > .ant-dropdown-menu-item-group-title {
   padding-top: var(--aibox-spacing-4);
 }
-.ant-dropdown .ant-dropdown-menu-item-group-list {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover .ant-dropdown-menu-item-group-list {
   margin: 0;
 }
-.ant-dropdown .ant-dropdown-menu > .ant-dropdown-menu-item-group:last-child .ant-dropdown-menu-item:last-child {
+.ant-dropdown .ant-dropdown-menu.aibox-dropdown-popover > .ant-dropdown-menu-item-group:last-child .ant-dropdown-menu-item:last-child {
   padding-bottom: var(--aibox-spacing-4);
 }
 .ant-dropdown .ant-dropdown-arrow {
   --antd-arrow-background-color: var(--aibox-color-bg-primary);
 }
 
-/* Dropdown menu of actions (opt-in class aibox-dropdown-actions on the <ul nz-menu>). From the Figma "i-BOX Design System" > Navigation page
+/* Dropdown menu of actions: the default look of nz-dropdown + nz-menu (class aibox-dropdown-actions is kept as an alias; the popover look needs
+   aibox-dropdown-popover). From the Figma "i-BOX Design System" > Navigation page
    (154:2044) > Dropdown Menu: dropdown-menu 10519:1909 and menu-item 10519:1908 (state default / hovered / disabled, optional leading icon).
    Figma describes it as "dropdown menu for actions, opened from a button such as เพิ่มเติม (Ant Dropdown)" and tells to use the select
-   content-list for choosing a value. It is a different design from the popover-submenu above (Popover page), which stays the default look.
+   content-list for choosing a value. The popover-submenu look above (Popover page) is opt-in with aibox-dropdown-popover.
    Panel: bg/primary, radius 4, the raise-modal shadow, 16px top and bottom padding, no side padding; rows 50px (padding 12 16, gap 8,
    body-lg 16/26 text/primary), hovered = bg/secondary, disabled = text/disable, optional 20px icon box (16px glyph, text/icon-default).
    Not covered: submenus (nz-submenu), section headers in this look (the grey headers of the popover look still apply), danger rows. */
-.ant-dropdown .ant-dropdown-menu.aibox-dropdown-actions {
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) {
   min-width: 216px; /* Figma dropdown-menu is 216 wide (fixed); a longer label still widens it */
   padding: var(--aibox-spacing-4) 0;
   border-radius: var(--aibox-radius-2);
   box-shadow: var(--aibox-shadow-base-raise-modal);
 }
-.ant-dropdown .ant-dropdown-menu.aibox-dropdown-actions.aibox-dropdown-actions > .ant-dropdown-menu-item {
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) .ant-dropdown-menu-item {
   display: flex;
   align-items: center;
   gap: var(--aibox-spacing-2);
@@ -3076,18 +3186,22 @@ nz-alert.aibox-alert-bar {
   line-height: var(--aibox-typography-body-body-lg-regular-line-height);
   letter-spacing: var(--aibox-typography-body-body-lg-regular-letter-spacing);
 }
-.ant-dropdown .ant-dropdown-menu.aibox-dropdown-actions.aibox-dropdown-actions > .ant-dropdown-menu-item.ant-dropdown-menu-item-disabled,
-.ant-dropdown .ant-dropdown-menu.aibox-dropdown-actions.aibox-dropdown-actions > .ant-dropdown-menu-item.ant-dropdown-menu-item-disabled:hover {
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) .ant-dropdown-menu-item.ant-dropdown-menu-item-disabled,
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) .ant-dropdown-menu-item.ant-dropdown-menu-item-disabled:hover {
   background: transparent;
   color: var(--aibox-color-text-disable);
   cursor: not-allowed;
 }
-.ant-dropdown .ant-dropdown-menu.aibox-dropdown-actions .ant-menu-title-content {
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) .ant-dropdown-menu-item:not(.ant-dropdown-menu-item-disabled):is(:hover, :active, .ant-dropdown-menu-item-active) {
+  background: var(--aibox-color-bg-secondary);
+}
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) .ant-menu-title-content {
   display: flex;
   align-items: center;
   gap: var(--aibox-spacing-2);
 }
-.ant-dropdown .ant-dropdown-menu.aibox-dropdown-actions .ant-menu-title-content > .anticon {
+.aibox-menu-icon,
+.ant-dropdown .ant-dropdown-menu:is(.aibox-dropdown-actions, :not(.aibox-dropdown-popover)) .ant-menu-title-content > .anticon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3811,8 +3925,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   align-items: center;
   box-sizing: border-box;
   height: 40px; /* Figma panel header 1347:23815: 40 including the 1px line (the line used to sit outside, 41) */
-  border-bottom: 1px solid var(--aibox-color-border-primary);
-  color: var(--aibox-color-text-primary);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 .ant-picker-dropdown .ant-picker-header > button {
   color: var(--aibox-color-text-secondary);
@@ -3821,6 +3934,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   color: var(--aibox-color-text-primary);
 }
 .ant-picker-dropdown .ant-picker-header-view {
+  color: rgba(0, 0, 0, 0.88);
   display: flex;
   justify-content: center;
   gap: var(--aibox-spacing-2);
@@ -3837,15 +3951,16 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   margin: 0;
 }
 .ant-picker-dropdown .ant-picker-content th {
-  color: var(--aibox-color-text-primary);
+  color: rgba(0, 0, 0, 0.88);
   font-weight: 400;
   line-height: 22px;
 }
+/* the calendar keeps Ant Design's text colours (rgba(0,0,0,.88), other-month days .25) as drawn in Figma panel 1347:23604 (designer decision, 22 Nov 2026) */
 .ant-picker-dropdown .ant-picker-cell {
-  color: var(--aibox-color-text-icon-default);
+  color: rgba(0, 0, 0, 0.25);
 }
 .ant-picker-dropdown .ant-picker-cell.ant-picker-cell-in-view {
-  color: var(--aibox-color-text-primary);
+  color: rgba(0, 0, 0, 0.88);
 }
 .ant-picker-dropdown .ant-picker-cell .ant-picker-cell-inner {
   min-width: 24px;
@@ -3988,6 +4103,26 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   --_fg-h: var(--aibox-color-button-outline-standard-text-press);
   --_bd-h: var(--aibox-color-button-outline-standard-border-press);
   width: 100%;
+}
+
+/* Narrow screens (Figma time-picker-mobile 1630:2917, below 768px): the panel is as wide as the field, two equal columns. Opt in with
+   nzPopupClassName="aibox-time-picker-fit" on nz-time-picker and set the field width in px on the root while the panel is open:
+   document.documentElement.style.setProperty('--aibox-time-field-width', fieldWidth + 'px') in (nzOpenChange) when it is true.
+   Without the class the panel stays 125px. */
+@media (max-width: 767.98px) {
+  .ant-picker-dropdown:has(.ant-picker-time-panel.aibox-time-picker-fit) {
+    width: max(125px, var(--aibox-time-field-width, 125px));
+  }
+  .ant-picker-dropdown:has(.ant-picker-time-panel.aibox-time-picker-fit) .ant-picker-panel-container,
+  .ant-picker-dropdown:has(.ant-picker-time-panel.aibox-time-picker-fit) .ant-picker-panel,
+  .ant-picker-dropdown:has(.ant-picker-time-panel.aibox-time-picker-fit) .ant-picker-time-panel,
+  .ant-picker-dropdown:has(.ant-picker-time-panel.aibox-time-picker-fit) .ant-picker-content {
+    width: 100%;
+  }
+  .ant-picker-dropdown:has(.ant-picker-time-panel.aibox-time-picker-fit) .ant-picker-panel > .ant-picker-time-panel.ant-picker-time-panel-placement-bottomLeft .ant-picker-time-panel-column {
+    flex: 1 1 0;
+    width: auto;
+  }
 }
 
 /* Tree. Source: Figma "i-BOX Design System" > Tree Select page (4230:2618): tree-selection-list 9718:69790 (levels 1-5; state default / no sub /
@@ -4690,6 +4825,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
 /* the text block sits centred on the icon (Figma: title at y=30, description at y=58 in a 112px row): ng-zorro's 12px padding under the vertical
    description moved it 6px up and nothing separated it from the title; Figma has 2px */
 .ant-steps.ant-steps-vertical:not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+  max-width: none;
   margin-top: 2px;
   padding: 0;
 }
@@ -4701,7 +4837,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   background: linear-gradient(to bottom, var(--aibox-color-bg-main) 50%, var(--aibox-color-bg-secondary) 50%);
 }
 /* dot type: 8px dot (10px for the current step) */
-.ant-steps.ant-steps-dot .ant-steps-icon-dot {
+.ant-steps.ant-steps-dot .ant-steps-item .ant-steps-icon-dot {
   width: var(--aibox-spacing-2);
   height: var(--aibox-spacing-2);
   border-radius: var(--aibox-radius-9);
@@ -4718,28 +4854,145 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
 .ant-steps.ant-steps-dot .ant-steps-item-error .ant-steps-icon-dot {
   background: var(--aibox-color-text-status-error-100);
 }
-/* Dot layout (horizontal). Not in Figma, so these follow the look ng-zorro gives them, with two fixes. (1) The dot is centred over the text: ng-zorro
-   puts it 67px into a 140px content box (centre 71, text centre 70) and nudges the first dot 2px more, so the dots sat 1 to 3px right of the text.
-   (2) The 140px content box made the row at least 3 x 140 = 420px wide, so on a phone it was cut or had to scroll; the content width now follows the
-   screen (about a third of it, 80px at the narrowest, 140px from ~500px up), the dot and the line start follow it. Longer rows (4+ steps) still
-   scroll or need the app to wrap them. */
-.ant-steps.ant-steps-dot.ant-steps-horizontal {
-  --_cw: clamp(80px, calc((100vw - 80px) / 3), 140px);
+/* Dot layout. Not in Figma; the rules are the ones of aibox-ui 0.1.12 (v0.58.0, replacing the v0.56.3 screen-width machinery): the icon box is 10px
+   (dot 8px with 1px margin, current step 10px), every item shares the row equally, the text block is as wide as the item and centred under the dot,
+   and the line is drawn in two halves (the item's own tail on its right side, a ::before on the next item's left side) 4px away from the dot.
+   Vertical: rows 112px apart, 1px line. */
+.ant-steps.ant-steps-dot {
+  --_size: 10px;
+  --_gap: 4px;
+  --_tail: 3px;
 }
-.ant-steps.ant-steps-dot.ant-steps-horizontal .ant-steps-item-content {
-  width: var(--_cw);
+.ant-steps.ant-steps-dot.ant-steps-vertical {
+  --_tail: 1px;
 }
-.ant-steps.ant-steps-dot.ant-steps-horizontal .ant-steps-item-icon {
-  margin-inline-start: calc((var(--_cw) - 8px) / 2);
+.ant-steps.ant-steps-dot > .ant-steps-item {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
 }
-.ant-steps.ant-steps-dot.ant-steps-horizontal .ant-steps-item-process .ant-steps-item-icon {
-  margin-inline-start: calc((var(--_cw) - 10px) / 2);
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--aibox-spacing-2);
+  width: 100%;
 }
-.ant-steps.ant-steps-dot.ant-steps-horizontal .ant-steps-item:first-child .ant-steps-icon-dot {
-  inset-inline-start: 0;
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  margin: 0;
+  background: transparent;
 }
-.ant-steps.ant-steps-dot.ant-steps-horizontal .ant-steps-item-tail {
-  margin-inline-start: calc(var(--_cw) / 2);
+.ant-steps.ant-steps-dot > .ant-steps-item.ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon {
+  background: transparent;
+}
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon > .ant-steps-icon {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+.ant-steps.ant-steps-dot .ant-steps-icon-dot {
+  position: static;
+  display: block;
+  margin: 1px;
+}
+.ant-steps.ant-steps-dot .ant-steps-item-process .ant-steps-icon-dot {
+  margin: 0;
+}
+.ant-steps.ant-steps-dot .ant-steps-icon-dot::after {
+  display: none;
+}
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  text-align: center;
+}
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+  max-width: none;
+  padding: 0;
+}
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-title::after {
+  display: none;
+}
+.ant-steps.ant-steps-dot.ant-steps-horizontal > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail,
+.ant-steps.ant-steps-dot.ant-steps-horizontal > .ant-steps-item:not(:first-child) > .ant-steps-item-container::before {
+  position: absolute;
+  top: calc(var(--_size) / 2 - var(--_tail) / 2);
+  width: calc(50% - var(--_size) / 2 - var(--_gap));
+  height: var(--_tail);
+  margin: 0;
+  padding: 0;
+  background: var(--aibox-color-bg-secondary);
+}
+.ant-steps.ant-steps-dot.ant-steps-horizontal > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
+  right: auto;
+  left: calc(50% + var(--_size) / 2 + var(--_gap));
+}
+.ant-steps.ant-steps-dot.ant-steps-horizontal > .ant-steps-item:not(:first-child) > .ant-steps-item-container::before {
+  content: '';
+  right: calc(50% + var(--_size) / 2 + var(--_gap));
+}
+.ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail::after {
+  display: none;
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical {
+  flex-direction: column;
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item {
+  flex: none;
+  height: 112px;
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item > .ant-steps-item-container {
+  flex-direction: row;
+  gap: var(--aibox-spacing-4);
+  height: 100%;
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content {
+  align-items: flex-start;
+  width: auto;
+  text-align: start;
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail,
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item:not(:first-child) > .ant-steps-item-container::before {
+  position: absolute;
+  left: calc(var(--_size) / 2 - var(--_tail) / 2);
+  width: var(--_tail);
+  height: calc(56px - var(--_size) / 2 - var(--_gap));
+  margin: 0;
+  padding: 0;
+  background: var(--aibox-color-bg-secondary);
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
+  top: calc(56px + var(--_size) / 2 + var(--_gap));
+  right: auto;
+}
+.ant-steps.ant-steps-dot.ant-steps-vertical > .ant-steps-item:not(:first-child) > .ant-steps-item-container::before {
+  content: '';
+  top: 0;
+  right: auto;
+}
+.ant-steps.ant-steps-dot > .ant-steps-item.ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-tail,
+.ant-steps.ant-steps-dot > .ant-steps-item.ant-steps-item-finish + .ant-steps-item:not(.ant-steps-item-error) > .ant-steps-item-container::before {
+  background: var(--aibox-color-bg-main);
 }
 
 /* Spin. Source: Figma "i-BOX Design System" > Spin page (7075:39): Spin 7075:49 (Size Small 7075:50 / Default 7075:53 / Large 7075:56, spinner + tip).
