@@ -1,4 +1,4 @@
-/* aibox-design-system v0.61.1 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.62.0 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
 
@@ -5250,7 +5250,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
    (active = no / step1 to step5 / all done / step2 error / step3 error), Steps Item / Dot Horizontal 1504:3960, Dot Vertical 8526:7539, Progress Icon
    1505:813 (Basic Default 32 / Basic Small 24 / Dot 8, process 10) and Tail 1505:575 (horizontal / vertical, style default 1px / bold 3px, active / wait).
    Mapping (nz-steps):
-     steps-indicator-horizontal   <nz-steps nzSize="small" nzLabelPlacement="vertical"> (24px icon, a line on each side, title and description centred under it)
+     steps-indicator-horizontal   <nz-steps nzSize="small"> (24px icon, a line on each side, title and description centred under it; the text is under the icon whether or not nzLabelPlacement="vertical" is set)
      steps-indicator-vertical     <nz-steps nzSize="small" nzDirection="vertical"> (icon left, 16px gap, rows 112px apart, 1px line)
      Progress Icon Basic Default  nz-steps without nzSize (32px); Basic Small = nzSize="small"; Dot = nzProgressDot
      status finish / process / wait / error   nz-step status (error with nzStatus="error")
@@ -5331,9 +5331,6 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
 .ant-steps > .ant-steps-item.ant-steps-item-error > .ant-steps-item-container > .ant-steps-item-content > :is(.ant-steps-item-title, .ant-steps-item-description) {
   color: var(--aibox-color-text-status-error-100);
 }
-.ant-steps.ant-steps-horizontal.ant-steps-label-horizontal:not(.ant-steps-label-vertical, .ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon {
-  margin-inline-end: var(--aibox-spacing-2);
-}
 /* the line: bg/main after a finished step, bg/secondary after the others (the two Figma layouts below draw it on the tail itself, the
    other layouts keep ng-zorro's own ::after line) */
 .ant-steps > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail::after {
@@ -5342,32 +5339,32 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
 .ant-steps > .ant-steps-item.ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-tail::after {
   background: var(--aibox-color-bg-main);
 }
-.ant-steps:is(.ant-steps-vertical, .ant-steps-label-vertical):not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
+.ant-steps:is(.ant-steps-vertical, .ant-steps-horizontal):not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
   background: var(--aibox-color-bg-secondary);
 }
-.ant-steps:is(.ant-steps-vertical, .ant-steps-label-vertical):not(.ant-steps-dot) > .ant-steps-item.ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-tail {
+.ant-steps:is(.ant-steps-vertical, .ant-steps-horizontal):not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item.ant-steps-item-finish > .ant-steps-item-container > .ant-steps-item-tail {
   background: var(--aibox-color-bg-main);
 }
-.ant-steps:is(.ant-steps-vertical, .ant-steps-label-vertical):not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail::after {
+.ant-steps:is(.ant-steps-vertical, .ant-steps-horizontal):not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail::after {
   display: none;
 }
 .ant-steps > .ant-steps-item:last-child > .ant-steps-item-container > .ant-steps-item-tail {
   display: none;
 }
 /* horizontal indicator: label under the icon, a 3px line 4px from each icon */
-.ant-steps.ant-steps-horizontal.ant-steps-label-vertical:not(.ant-steps-dot) > .ant-steps-item {
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item {
   flex: 1;
   padding: 0;
   overflow: visible;
 }
-.ant-steps.ant-steps-horizontal.ant-steps-label-vertical:not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container {
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--aibox-spacing-2);
   position: static;
 }
-.ant-steps.ant-steps-horizontal.ant-steps-label-vertical:not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content {
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -5376,10 +5373,11 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   margin: 0;
   text-align: center;
 }
-.ant-steps.ant-steps-horizontal.ant-steps-label-vertical:not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-content > .ant-steps-item-description {
   max-width: 140px;
 }
-.ant-steps.ant-steps-horizontal.ant-steps-label-vertical:not(.ant-steps-dot) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-tail {
+  display: block; /* ng-zorro hides the tail unless nzLabelPlacement="vertical" */
   top: calc(var(--_icon) / 2 - 1.5px);
   right: calc(var(--_icon) / 2 + var(--aibox-spacing-1) - 50%);
   left: calc(50% + var(--_icon) / 2 + var(--aibox-spacing-1));
@@ -5387,6 +5385,9 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   height: 3px;
   margin: 0;
   padding: 0;
+}
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item:last-child > .ant-steps-item-container > .ant-steps-item-tail {
+  display: none;
 }
 /* vertical indicator: icon left, text 16px away, rows 112px apart, 1px line */
 .ant-steps.ant-steps-vertical:not(.ant-steps-dot) > .ant-steps-item {
@@ -5421,7 +5422,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   padding: 0;
 }
 /* the line before an error step: the first half stays bg/main, the second half is bg/secondary like a waiting line (Figma active=step2 error) */
-.ant-steps.ant-steps-horizontal.ant-steps-label-vertical:not(.ant-steps-dot) > .ant-steps-item.ant-steps-item-finish:has(+ .ant-steps-item-error) > .ant-steps-item-container > .ant-steps-item-tail {
+.ant-steps.ant-steps-horizontal:not(.ant-steps-dot, .ant-steps-navigation) > .ant-steps-item.ant-steps-item-finish:has(+ .ant-steps-item-error) > .ant-steps-item-container > .ant-steps-item-tail {
   background: linear-gradient(to right, var(--aibox-color-bg-main) 50%, var(--aibox-color-bg-secondary) 50%);
 }
 .ant-steps.ant-steps-vertical:not(.ant-steps-dot) > .ant-steps-item.ant-steps-item-finish:has(+ .ant-steps-item-error) > .ant-steps-item-container > .ant-steps-item-tail {
