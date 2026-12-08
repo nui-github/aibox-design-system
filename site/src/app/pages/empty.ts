@@ -25,9 +25,9 @@ const IMPORTS = `import { NzEmptyModule } from 'ng-zorro-antd/empty';
       </div>
     </app-demo>
 
-    <app-demo title="Icon" description="ส่ง template ที่มีไอคอน 24px เป็น nzNotFoundImage" [code]="icon" [ts]="imports">
+    <app-demo title="Icon" description="class aibox-empty-icon บน &lt;i class=&quot;fa-solid …&quot;&gt; ใน template ที่ส่งเป็น nzNotFoundImage (icon 24px)" [code]="icon" [ts]="imports">
       <nz-empty [nzNotFoundImage]="iconTpl" nzNotFoundContent="Empty" />
-      <ng-template #iconTpl><nz-icon nzType="question-circle" nzTheme="outline" /></ng-template>
+      <ng-template #iconTpl><i class="aibox-empty-icon fa-solid fa-inbox" aria-hidden="true"></i></ng-template>
     </app-demo>
 
     <app-css-panel id="empty" />
@@ -39,5 +39,5 @@ export class EmptyPage {
   protected readonly sizes = `<nz-empty nzNotFoundImage="simple" nzNotFoundContent="Empty" />
 <nz-empty class="aibox-empty-lg" nzNotFoundImage="simple" nzNotFoundContent="Empty" />`;
   protected readonly icon = `<nz-empty [nzNotFoundImage]="iconTpl" nzNotFoundContent="Empty" />
-<ng-template #iconTpl><nz-icon nzType="question-circle" nzTheme="outline" /></ng-template>`;
+<ng-template #iconTpl><i class="aibox-empty-icon fa-solid fa-inbox" aria-hidden="true"></i></ng-template>`;
 }
