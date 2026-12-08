@@ -37,6 +37,15 @@ const IMPORTS = `import { NzButtonModule } from 'ng-zorro-antd/button';
       <button nz-button nzType="text" class="aibox-btn-subsidiary">Texted</button>
     </app-demo>
 
+    <app-demo title="White (contained-white)" description="class aibox-btn-white · พื้นขาวไม่มีขอบ (วางบนพื้นสีเข้ม) · + aibox-btn-subsidiary / nzDanger" [code]="white" [ts]="imports">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px; background: var(--aibox-color-main)">
+        <button nz-button class="aibox-btn-white">Standard</button>
+        <button nz-button class="aibox-btn-white aibox-btn-subsidiary">Subsidiary</button>
+        <button nz-button nzDanger class="aibox-btn-white">Danger</button>
+        <button nz-button class="aibox-btn-white" disabled>Disabled</button>
+      </div>
+    </app-demo>
+
     <app-demo title="Sizes" description="xsmall 24 · small 32 · medium 40 (default) · large 48" [code]="sizes" [ts]="imports">
       <button nz-button nzType="primary" class="aibox-btn-xs">X-small</button>
       <button nz-button nzType="primary" nzSize="small">Small</button>
@@ -78,6 +87,9 @@ export class ButtonPage {
   protected readonly subsidiary = `<button nz-button class="aibox-btn-subsidiary">Outlined</button>
 <button nz-button nzType="primary" class="aibox-btn-subsidiary">Contained</button>
 <button nz-button nzType="text" class="aibox-btn-subsidiary">Texted</button>`;
+  protected readonly white = `<button nz-button class="aibox-btn-white">Standard</button>
+<button nz-button class="aibox-btn-white aibox-btn-subsidiary">Subsidiary</button>
+<button nz-button nzDanger class="aibox-btn-white">Danger</button>`;
   protected readonly sizes = `<button nz-button nzType="primary" class="aibox-btn-xs">X-small</button>
 <button nz-button nzType="primary" nzSize="small">Small</button>
 <button nz-button nzType="primary">Medium</button>

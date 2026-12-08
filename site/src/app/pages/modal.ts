@@ -21,10 +21,11 @@ export class Demo { private readonly modal = inject(NzModalService); }`;
 
     <ng-template #body><div class="body">Content</div></ng-template>
 
-    <app-demo title="Dialog" description="nzTitle + เนื้อหา + ปุ่มท้าย · nzWidth 800 หรือ 400 · nzClosable=false · aibox-modal-compact = padding มือถือ · aibox-modal-cta-inset = ปุ่มเว้นข้าง 120px (800px)" [code]="dialog" [ts]="imports">
+    <app-demo title="Dialog" description="nzTitle + เนื้อหา + ปุ่มท้าย · nzWidth 800 หรือ 400 · nzClosable=false · aibox-modal-compact = padding มือถือ · aibox-modal-cta-inset = ปุ่มเว้นข้าง 120px (800px) · aibox-modal-cta-vertical = ปุ่มเรียงแนวตั้ง (มี -checkbox และ -combine ด้วย ดู Class เสริม)" [code]="dialog" [ts]="imports">
       <button nz-button (click)="open(800, 'aibox-modal-cta-inset')">Base 800px</button>
       <button nz-button (click)="open(400, '')">Small 400px</button>
       <button nz-button (click)="open(400, 'aibox-modal-compact')">Small, compact padding</button>
+      <button nz-button (click)="open(400, 'aibox-modal-cta-vertical')">Vertical buttons</button>
     </app-demo>
 
     <app-demo title="Dialog alert" description="NzModalService.confirm / success / info / warning / error · 400px · ไอคอนสถานะ 32px" [code]="alerts" [ts]="imports">

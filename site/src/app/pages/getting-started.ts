@@ -162,6 +162,7 @@ providers: [
 <nz-tag nzColor="success">Approved</nz-tag>`;
   protected readonly classes: string[][] = [
     ['aibox-btn-subsidiary', 'nz-button', 'ปุ่ม subsidiary (ทุก type)'],
+    ['aibox-btn-white', 'nz-button', 'ปุ่ม contained-white: พื้นขาวไม่มีขอบ (+ aibox-btn-subsidiary / nzDanger)'],
     ['aibox-btn-xs', 'nz-button', 'ขนาด xsmall (24px)'],
     ['aibox-sm / aibox-lg', 'nz-checkbox, nz-radio (label)', 'ขนาด small / large'],
     ['aibox-error', 'nz-checkbox, nz-radio (label)', 'สถานะ error'],
@@ -169,7 +170,8 @@ providers: [
     ['aibox-switch-mobile', 'nz-switch', 'ขนาด 50×25'],
     ['aibox-switch-ios', 'nz-switch', 'สไตล์ iOS 51×31'],
     ['aibox-switch-icons', 'nz-switch', 'ไอคอน ✓ / ✕ ในราง'],
-    ['aibox-tag-solid', 'nz-tag', 'พื้นเข้ม ตัวอักษรขาว'],
+    ['aibox-tag-solid', 'nz-tag', 'พื้นเข้ม ตัวอักษรขาว (ใช้กับสีสถานะ; tag สีเทา draft ไม่มีแบบเข้ม)'],
+    ['aibox-tag-signer', 'nz-tag', 'ผู้ลงนามกำลังดำเนินการ (ชมพู; + aibox-tag-solid = เข้ม)'],
     ['aibox-tag-square', 'nz-tag', 'มุม 4px (ค่าเริ่มต้นเป็นแคปซูล)'],
     ['aibox-tag-round', 'nz-tag', 'แคปซูล (= ค่าเริ่มต้น) เขียนให้ชัดใน markup; Figma ตั้ง square เป็นค่าเริ่มต้น แต่ใน override ยังเป็นแคปซูลเพื่อไม่ให้หน้าตาของแอปเดิมเปลี่ยน'],
     ['aibox-tag-black', 'nz-tag', 'สีเทาเข้ม ตัวอักษรขาว (Figma tag/closable color=black) ใช้กับ nzMode="closeable" ได้'],
@@ -207,7 +209,8 @@ providers: [
     ['aibox-form-small', 'nz-form-item', 'บังคับ label, ข้อความช่วย และตัวนับของ textarea เป็น 12/22 (ค่าเริ่มต้นของช่องขนาดปกติอยู่แล้ว)'],
     ['aibox-form-large', 'nz-form-item', 'บังคับ label, ข้อความช่วย และตัวนับของ textarea เป็น 14/24 (ปกติเป็นเองเมื่อมีช่อง nzSize="large")'],
     ['aibox-option (-icon / -text / -title / -desc)', 'nzOptionRender ของ nz-cascader, nzCustomContent ของ nz-option (Select)', 'แถวสองบรรทัด: ไอคอนซ้าย หัวข้อ และคำอธิบาย (สูง 74px)'],
-    ['aibox-tag-disabled', 'nz-tag nzMode="checkable"', 'หน้าตา disabled (ต้องกันคลิกเอง)'],
+    ['aibox-tag-disabled', 'nz-tag (สถานะและ checkable)', 'หน้าตา disabled (พื้น #F1F2F3 ตัวอักษร #BBBEC4, ทั้งแบบอ่อนและเข้ม; ต้องกันคลิกเอง)'],
+    ['aibox-modal-cta-vertical / -checkbox / -combine', 'nzClassName ของ modal', 'ปุ่มท้ายแบบแนวตั้ง / ปุ่ม + checkbox / ผสม (สองปุ่มคู่ แล้วปุ่มเต็มความกว้าง)'],
   ];
   protected readonly compat: string[][] = [
     ['18.2.x', 'เวอร์ชันที่ Ai-BOX ใช้ และที่ override ถูกพัฒนา/ทดสอบด้วย (automated computed-style tests)'],
