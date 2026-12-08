@@ -1,6 +1,11 @@
-/* aibox-design-system v0.56.3 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.57.0 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
+
+/* Text rendering as in aibox-ui and the Font Awesome glyphs: thinner text on macOS / iOS (no effect on Windows) */
+body {
+  -webkit-font-smoothing: antialiased;
+}
 
 /* Form label + assistive text. The text size follows the field size, as in Figma: the default (Figma small) is caption 12/22, a form item
    holding a large control (nzSize="large") is body 14/24. Variables on the form item feed the label, the assistive text and the textarea count;
@@ -242,8 +247,12 @@ textarea.ant-input.ant-input-disabled {
   line-height: inherit;
   letter-spacing: inherit;
 }
-.ant-input-affix-wrapper:hover {
+/* ng-zorro's own hover rule has three classes; match it so a field with an icon / password / search shows the Ai-BOX hover colour, not #40a9ff */
+.ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled):not(.ant-input-affix-wrapper-focused):not(.ant-input-affix-wrapper-status-error):hover {
   border-color: var(--aibox-color-state-form-hover);
+}
+.ant-input-affix-wrapper.ant-input-affix-wrapper-focused:not(.ant-input-affix-wrapper-disabled):not(.ant-input-affix-wrapper-status-error):hover {
+  border-color: var(--aibox-color-state-form-active); /* focused and hovered: keep the focus colour (ng-zorro's hover rule would win) */
 }
 .ant-input-affix-wrapper.ant-input-affix-wrapper-focused,
 .ant-input-affix-wrapper:focus {
@@ -555,6 +564,28 @@ textarea.ant-input.ant-input-disabled {
   --_bd-h: transparent;
 }
 
+/* contained-white (Figma button type=contained-white): white fill, no border, standard / subsidiary / danger */
+.ant-btn.aibox-btn-white {
+  --_bg: var(--aibox-color-button-contained-white-standard-bg-default);
+  --_fg: var(--aibox-color-button-contained-white-standard-text-default);
+  --_bd: transparent;
+  --_bg-h: var(--aibox-color-button-contained-white-standard-bg-hover);
+  --_fg-h: var(--aibox-color-button-contained-white-standard-text-hover);
+  --_bd-h: transparent;
+}
+.ant-btn.aibox-btn-white.aibox-btn-subsidiary {
+  --_bg: var(--aibox-color-button-contained-white-subsidiary-bg-default);
+  --_fg: var(--aibox-color-button-contained-white-subsidiary-text-default);
+  --_bg-h: var(--aibox-color-button-contained-white-subsidiary-bg-hover);
+  --_fg-h: var(--aibox-color-button-contained-white-subsidiary-text-hover);
+}
+.ant-btn.aibox-btn-white.ant-btn-dangerous {
+  --_bg: var(--aibox-color-button-contained-white-danger-bg-default);
+  --_fg: var(--aibox-color-button-contained-white-danger-text-default);
+  --_bg-h: var(--aibox-color-button-contained-white-danger-bg-hover);
+  --_fg-h: var(--aibox-color-button-contained-white-danger-text-hover);
+}
+
 /* Apply: default and :focus keep the resting look (ant's :focus mimics :hover) */
 .ant-btn.ant-btn,
 .ant-btn.ant-btn:focus {
@@ -570,6 +601,11 @@ textarea.ant-input.ant-input-disabled {
   color: var(--_fg-h);
   box-shadow: inset 0 0 0 1px var(--_bd-h);
 }
+/* keyboard focus ring (not shown for mouse clicks) */
+.ant-btn.ant-btn:focus-visible {
+  outline: 2px solid var(--aibox-color-state-form-active-outer);
+  outline-offset: 1px;
+}
 /* Disabled: same for every type/name (Figma base/*-disable) */
 .ant-btn.ant-btn[disabled],
 .ant-btn.ant-btn[disabled]:hover,
@@ -583,6 +619,7 @@ textarea.ant-input.ant-input-disabled {
 
 /* Layout and text. Default size = Figma medium. Height comes from padding + line-height. */
 .ant-btn.ant-btn {
+  font-feature-settings: "lnum" 1, "tnum" 1; /* Figma button text style */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -600,6 +637,17 @@ textarea.ant-input.ant-input-disabled {
 .ant-btn > .anticon + span,
 .ant-btn > span + .anticon {
   margin-left: 0;
+}
+/* Figma button icon-left / icon-right: a 16x16 icon box with a 12px glyph on every button size, 8px from the text (4px on small and xsmall) */
+.ant-btn > .anticon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 12px;
+  line-height: 1;
 }
 /* Figma large */
 .ant-btn.ant-btn-lg {
@@ -917,17 +965,20 @@ a.ant-btn.aibox-btn-xs {
   --_lh: var(--aibox-typography-body-body-lg-regular-line-height);
   --_ls: var(--aibox-typography-body-body-lg-regular-letter-spacing);
 }
-.ant-select:hover,
+/* hover = the border only (like the Input); the 2px outer ring is for focus and an open list (Figma select has no hover, state=selected has the ring) */
+.ant-select:hover {
+  --_ring: var(--aibox-color-state-form-hover);
+}
 .ant-select.ant-select-focused,
 .ant-select.ant-select-open {
   --_ring: var(--aibox-color-state-form-active);
   --_outer: var(--aibox-color-state-form-active-outer);
 }
-.ant-select.ant-select-status-error {
+.ant-select.ant-select-status-error,
+.ant-select.ant-select-status-error:hover {
   --_ring: var(--aibox-color-state-form-error);
   --_outer: transparent;
 }
-.ant-select.ant-select-status-error:hover,
 .ant-select.ant-select-status-error.ant-select-focused,
 .ant-select.ant-select-status-error.ant-select-open {
   --_ring: var(--aibox-color-state-form-error);
@@ -939,7 +990,7 @@ a.ant-btn.aibox-btn-xs {
   --_outer: transparent;
   --_bg: var(--aibox-color-bg-disable);
   --_fg: var(--aibox-color-text-secondary);
-  --_ph: var(--aibox-color-text-secondary);
+  --_ph: var(--aibox-color-text-disable); /* Figma select disabled: placeholder text/disable (filled=no), the chosen value text/secondary (filled=yes) */
   --_icon: var(--aibox-color-button-base-text-disable);
 }
 
@@ -1478,20 +1529,38 @@ a.ant-btn.aibox-btn-xs {
 .ant-tag-error { --_bg: var(--aibox-color-bg-status-error-100); --_fg: var(--aibox-color-text-status-error-200); }
 .ant-tag-purple { --_bg: var(--aibox-color-bg-status-rework-100); --_fg: var(--aibox-color-text-status-rework-200); }
 .ant-tag-orange { --_bg: var(--aibox-color-bg-status-reject-100); --_fg: var(--aibox-color-text-status-reject-200); }
-.ant-tag.aibox-tag-solid {
-  --_fg: var(--aibox-color-text-white-primary);
-  --_bg: var(--aibox-color-bg-status-default);
-}
 .ant-tag-success.aibox-tag-solid { --_bg: var(--aibox-color-bg-status-success-200); }
 .ant-tag-processing.aibox-tag-solid { --_bg: var(--aibox-color-bg-status-info-200); }
 .ant-tag-warning.aibox-tag-solid { --_bg: var(--aibox-color-bg-status-warning-200); }
 .ant-tag-error.aibox-tag-solid { --_bg: var(--aibox-color-bg-status-error-200); }
 .ant-tag-purple.aibox-tag-solid { --_bg: var(--aibox-color-bg-status-rework-200); }
 .ant-tag-orange.aibox-tag-solid { --_bg: var(--aibox-color-bg-status-reject-200); }
+/* solid = the status colour with white text; the grey (draft) tag has no solid look in Figma (type=draft light=no is the same #f1f2f3 / #6b707b as light) */
+.ant-tag-success.aibox-tag-solid,
+.ant-tag-processing.aibox-tag-solid,
+.ant-tag-warning.aibox-tag-solid,
+.ant-tag-error.aibox-tag-solid,
+.ant-tag-purple.aibox-tag-solid,
+.ant-tag-orange.aibox-tag-solid {
+  --_fg: var(--aibox-color-text-white-primary);
+}
+/* Figma tag/status type=disabled: #f1f2f3 fill, #bbbec4 text, light and solid */
+.ant-tag.ant-tag.aibox-tag-disabled {
+  --_bg: var(--aibox-color-button-base-bg-disable);
+  --_fg: var(--aibox-color-button-base-text-disable);
+}
 .ant-tag.aibox-tag-solid,
 .ant-tag.aibox-tag-solid a,
 .ant-tag.aibox-tag-solid a:hover {
   color: var(--_fg);
+}
+.ant-tag.aibox-tag-signer {
+  --_bg: var(--aibox-color-global-pink-100);
+  --_fg: var(--aibox-color-global-pink-900);
+}
+.ant-tag.aibox-tag-signer.aibox-tag-solid {
+  --_bg: var(--aibox-color-global-pink-900);
+  --_fg: var(--aibox-color-text-white-primary);
 }
 .ant-tag.aibox-tag-black {
   --_bg: var(--aibox-color-state-gray-g-1-default);
@@ -1800,7 +1869,7 @@ a.ant-btn.aibox-btn-xs {
   border-radius: var(--aibox-radius-2);
   background: var(--_bg);
   color: var(--_fg);
-  box-shadow: var(--aibox-pagination-item-shadow);
+  box-shadow: var(--aibox-shadow-base-raise-bg-none-sm);
   font-size: var(--aibox-typography-button-sm-font-size);
   font-weight: var(--aibox-typography-button-sm-font-weight);
   letter-spacing: var(--aibox-typography-button-sm-letter-spacing);
@@ -1826,7 +1895,7 @@ a.ant-btn.aibox-btn-xs {
 .ant-pagination .ant-pagination-next .ant-pagination-item-link {
   padding: 0;
   font-size: 12px;
-  color: var(--aibox-color-text-icon-default);
+  color: var(--aibox-color-button-contained-white-standard-text-default);
 }
 /* The "..." jump buttons: ng-zorro lays the dots out absolutely inside a container that shrinks to the 12px hover icon, which pushed
    them off centre. Give the container the whole button and centre both the dots and the hover arrow. */
@@ -1849,9 +1918,11 @@ a.ant-btn.aibox-btn-xs {
   letter-spacing: 2px;
   text-indent: 2px;
 }
-/* Hover arrows (prev / next and the jump buttons) use the primary colour */
+/* Arrows (Figma pagination 3451:10970): blue when they can be used, darker blue on hover, text/icon-default when disabled; the jump buttons' hover arrow is blue */
 .ant-pagination .ant-pagination-prev:not(.ant-pagination-disabled):hover .ant-pagination-item-link,
-.ant-pagination .ant-pagination-next:not(.ant-pagination-disabled):hover .ant-pagination-item-link,
+.ant-pagination .ant-pagination-next:not(.ant-pagination-disabled):hover .ant-pagination-item-link {
+  color: var(--aibox-color-button-contained-white-standard-text-hover);
+}
 .ant-pagination .ant-pagination-jump-prev .ant-pagination-item-container .ant-pagination-item-link-icon,
 .ant-pagination .ant-pagination-jump-next .ant-pagination-item-container .ant-pagination-item-link-icon {
   color: var(--aibox-color-text-main);
@@ -1861,6 +1932,11 @@ a.ant-btn.aibox-btn-xs {
 .ant-pagination .ant-pagination-next:not(.ant-pagination-disabled):hover {
   --_bg: var(--aibox-color-button-contained-white-subsidiary-bg-hover);
   --_fg: var(--aibox-color-button-contained-white-subsidiary-text-hover);
+}
+.ant-pagination .ant-pagination-item:focus-visible,
+.ant-pagination .ant-pagination-item-link:focus-visible {
+  outline: 2px solid var(--aibox-color-state-form-active-outer);
+  outline-offset: 2px;
 }
 .ant-pagination .ant-pagination-item.ant-pagination-item-active {
   --_bg: var(--aibox-color-button-contained-standard-bg-default);
@@ -1878,11 +1954,13 @@ a.ant-btn.aibox-btn-xs {
   --_fg: var(--aibox-color-button-base-text-disable);
   background: var(--_bg);
   color: var(--_fg);
-  box-shadow: none;
   cursor: not-allowed;
 }
+.ant-pagination .ant-pagination-prev.ant-pagination-disabled .ant-pagination-item-link,
+.ant-pagination .ant-pagination-next.ant-pagination-disabled .ant-pagination-item-link,
 .ant-pagination.ant-pagination-disabled .ant-pagination-item > a,
 .ant-pagination.ant-pagination-disabled .ant-pagination-item-link {
+  color: var(--aibox-color-button-base-text-disable);
   cursor: not-allowed;
 }
 .ant-pagination .ant-pagination-options {
@@ -1985,9 +2063,6 @@ a.ant-btn.aibox-btn-xs {
   letter-spacing: inherit;
   color: inherit;
   text-shadow: none;
-}
-.ant-tabs.ant-tabs.ant-tabs .ant-tabs-nav .ant-tabs-tab:hover:not(.ant-tabs-tab-disabled):not(.ant-tabs-tab-active) {
-  color: var(--aibox-color-main);
 }
 .ant-tabs.ant-tabs.ant-tabs .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active {
   color: var(--aibox-color-main);
@@ -2505,7 +2580,7 @@ nz-alert.aibox-alert-inset {
   padding: var(--aibox-spacing-3) var(--aibox-spacing-4);
   border-radius: var(--aibox-radius-2);
   background: var(--_bg);
-  box-shadow: var(--aibox-pagination-item-shadow);
+  box-shadow: var(--aibox-shadow-base-raise-bg-none-sm);
   font-family: var(--aibox-font-family-heading-and-body);
   font-size: var(--aibox-typography-body-body-lg-regular-font-size);
   line-height: var(--aibox-typography-body-body-lg-regular-line-height);
@@ -2768,6 +2843,22 @@ nz-alert.aibox-alert-bar {
   gap: var(--aibox-spacing-4);
   margin: 0;
 }
+/* compact alert (Figma dialog-alert 1:9973, mobile): 18/26 medium title, nothing between title and text, 16 above the buttons, 8 under the icon; the box is 400 x 208 */
+.ant-modal-confirm.aibox-modal-compact .ant-modal-confirm-body-wrapper {
+  gap: var(--aibox-spacing-4);
+}
+.ant-modal-confirm.aibox-modal-compact .ant-modal-confirm-body {
+  gap: 0;
+}
+.ant-modal-confirm.aibox-modal-compact .ant-modal-confirm-body .ant-modal-confirm-title {
+  font-size: var(--aibox-typography-title-title-lg-font-size);
+  font-weight: var(--aibox-typography-title-title-lg-font-weight);
+  line-height: var(--aibox-typography-title-title-lg-line-height);
+  letter-spacing: var(--aibox-typography-title-title-lg-letter-spacing);
+}
+.ant-modal-confirm.aibox-modal-compact .ant-modal-confirm-body > .anticon {
+  margin-bottom: var(--aibox-spacing-2);
+}
 .ant-modal-confirm .ant-modal-confirm-body > .anticon {
   --_ic: var(--aibox-color-text-status-warning-200);
   --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 14.6A6.6 6.6 0 1 0 8 1.4a6.6 6.6 0 0 0 0 13.2zM7.2 4.4h1.6v4.4H7.2zM7.2 9.8h1.6v1.6H7.2z'/%3E%3C/svg%3E");
@@ -2811,6 +2902,34 @@ nz-alert.aibox-alert-bar {
 }
 .ant-modal-confirm .ant-modal-close {
   display: none;
+}
+/* dialog-cta (Figma 1:10244): vertical buttons, buttons + a checkbox, and the mixed layout (two buttons side by side, then full-width ones) */
+.ant-modal.aibox-modal-cta-vertical .ant-modal-footer,
+.ant-modal.aibox-modal-cta-checkbox .ant-modal-footer {
+  flex-direction: column;
+}
+.ant-modal.aibox-modal-cta-vertical .ant-modal-footer > .ant-btn.ant-btn.ant-btn,
+.ant-modal.aibox-modal-cta-checkbox .ant-modal-footer > .ant-btn.ant-btn.ant-btn {
+  flex: none;
+}
+.ant-modal.aibox-modal-cta-checkbox .ant-modal-footer > .ant-checkbox-wrapper {
+  flex: none;
+  font-size: var(--aibox-typography-body-body-lg-regular-font-size);
+  font-weight: var(--aibox-typography-body-body-lg-regular-font-weight);
+  line-height: var(--aibox-typography-body-body-lg-regular-line-height);
+  letter-spacing: var(--aibox-typography-body-body-lg-regular-letter-spacing);
+}
+.ant-modal.aibox-modal-cta-combine .ant-modal-footer {
+  flex-wrap: wrap;
+  row-gap: var(--aibox-spacing-6);
+}
+.ant-modal.aibox-modal-cta-combine .ant-modal-footer > .ant-btn.ant-btn.ant-btn {
+  flex: 1 1 calc(50% - 8px);
+}
+.ant-modal.aibox-modal-cta-combine .ant-modal-footer > .ant-btn.ant-btn.ant-btn:nth-child(n + 3) {
+  flex: 1 1 100%;
+  height: 32px;
+  padding: var(--aibox-spacing-2) var(--aibox-spacing-5) 0;
 }
 
 /* Empty. Source: Figma "i-BOX Design System" > Empty State page (4064:1219): Empty (917:5774, variants default / image big / icon).
@@ -3145,8 +3264,25 @@ nz-alert.aibox-alert-bar {
   background-color: var(--aibox-color-text-main);
   --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12L3.6 6.6h8.8z'/%3E%3C/svg%3E");
 }
+/* Figma button type=without padding: xsmall 24, small 24, medium 32, large 40; padding 4/0 (large 8/0); square corners; no fill on hover */
 .ant-btn.aibox-btn-nopad {
-  padding-inline: 0;
+  padding: var(--aibox-spacing-1) 0;
+  border-radius: 0;
+}
+.ant-btn.aibox-btn-nopad.ant-btn-lg {
+  padding-block: var(--aibox-spacing-2);
+}
+.ant-btn.aibox-btn-nopad[disabled],
+.ant-btn.aibox-btn-nopad[disabled]:hover,
+.ant-btn.aibox-btn-nopad[disabled]:focus,
+.ant-btn.aibox-btn-nopad[disabled]:active {
+  background: transparent;
+}
+a.ant-btn.aibox-btn-nopad {
+  padding-top: var(--aibox-spacing-1) !important;
+}
+a.ant-btn.aibox-btn-nopad.ant-btn-lg {
+  padding-top: var(--aibox-spacing-2) !important;
 }
 .ant-table-wrapper .ant-table-tbody > tr > td .ant-btn.aibox-btn-nopad + .ant-btn.aibox-btn-nopad {
   margin-inline-start: var(--aibox-spacing-5);
@@ -3673,6 +3809,9 @@ nz-alert.aibox-alert-bar {
   font-family: var(--aibox-font-family-heading-and-body);
 }
 .ant-picker-dropdown .ant-picker-header {
+  align-items: center;
+  box-sizing: border-box;
+  height: 40px; /* Figma panel header 1347:23815: 40 including the 1px line (the line used to sit outside, 41) */
   border-bottom: 1px solid var(--aibox-color-border-primary);
   color: var(--aibox-color-text-primary);
 }

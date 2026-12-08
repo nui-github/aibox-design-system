@@ -54,6 +54,13 @@ export class Example {
       <nz-tag class="aibox-tag-solid" nzColor="orange">Reject</nz-tag>
     </app-demo>
 
+    <app-demo title="Signer and disabled" description="aibox-tag-signer (ชมพู, + aibox-tag-solid) = ผู้ลงนามกำลังดำเนินการ · aibox-tag-disabled = พื้น #F1F2F3 ตัวอักษร #BBBEC4 ทั้งแบบอ่อนและแบบเข้ม" [code]="signer" [ts]="imports">
+      <nz-tag class="aibox-tag-signer">Signer</nz-tag>
+      <nz-tag class="aibox-tag-signer aibox-tag-solid">Signer</nz-tag>
+      <nz-tag class="aibox-tag-disabled" nzColor="success">Disabled</nz-tag>
+      <nz-tag class="aibox-tag-disabled aibox-tag-solid" nzColor="success">Disabled</nz-tag>
+    </app-demo>
+
     <app-demo title="Square and X-small" description="aibox-tag-square (radius 4) · aibox-tag-xs (12px) · aibox-tag-round = แคปซูล (ค่าเริ่มต้น เขียนให้ชัดได้)" [code]="square" [ts]="imports">
       <nz-tag class="aibox-tag-square" nzColor="success">Square</nz-tag>
       <nz-tag class="aibox-tag-xs" nzColor="success">X-small</nz-tag>
@@ -153,6 +160,9 @@ export class TagPage {
 <nz-tag nzColor="orange">Reject</nz-tag>`;
   protected readonly solid = `<nz-tag class="aibox-tag-solid" nzColor="success">Success</nz-tag>
 <nz-tag class="aibox-tag-solid" nzColor="error">Error</nz-tag>`;
+  protected readonly signer = `<nz-tag class="aibox-tag-signer">Signer</nz-tag>
+<nz-tag class="aibox-tag-signer aibox-tag-solid">Signer</nz-tag>
+<nz-tag class="aibox-tag-disabled" nzColor="success">Disabled</nz-tag>`;
   protected readonly square = `<nz-tag class="aibox-tag-square" nzColor="success">Square</nz-tag>
 <nz-tag class="aibox-tag-xs" nzColor="success">X-small</nz-tag>
 <nz-tag class="aibox-tag-square aibox-tag-xs" nzColor="success">Square x-small</nz-tag>`;

@@ -28,6 +28,7 @@ Use ng-zorro `nz-button` as usual; the override restyles it to match Figma.
 | name = standard | (default) |
 | name = danger | `nzDanger` |
 | name = subsidiary | `class="aibox-btn-subsidiary"` (not in ng-zorro) |
+| type = contained-white | `class="aibox-btn-white"` (not in ng-zorro; + `aibox-btn-subsidiary` / `nzDanger`) |
 | size = small / medium / large | `nzSize="small"` / (default) / `nzSize="large"` |
 | size = xsmall | `class="aibox-btn-xs"` (not in ng-zorro) |
 | state = hovered | `:hover` and `:active` (Figma "hovered" uses the `*-press` tokens) |
@@ -129,11 +130,11 @@ Closable tag (Figma tag/closable, node `1:10102`): `<nz-tag nzMode="closeable">`
 
 ### Pagination (Figma node `3451:10970`, page Pagination)
 
-`nz-pagination`: 32x32 page buttons (4px gap) with a soft shadow, active page blue, prev / next at the ends grey; `[nzShowTotal]` text on the left and `nzShowSizeChanger` (a borderless text button) on the right. `nzSize="small"` looks the same as the default. Hover is derived from the button tokens (not in Figma). The size changer text is the same width on every version (18 / 19 add a space around it, which the override removes). The size changer is a `nz-select`, so its dropdown follows the Select section and is at least 112px wide; keep the locale's `items_per_page` short ("/ หน้า"). Set the locale (ng-zorro defaults to Chinese): `provideNzI18n(th_TH)`. Not covered: the page-jump dropdown, quick jumper, simple mode.
+`nz-pagination`: 32x32 page buttons (4px gap) with a soft shadow, active page blue, prev / next blue (darker on hover, `text/icon-default` when disabled); `[nzShowTotal]` text on the left and `nzShowSizeChanger` (a borderless text button) on the right. `nzSize="small"` looks the same as the default. Hover is derived from the button tokens (not in Figma). The size changer text is the same width on every version (18 / 19 add a space around it, which the override removes). The size changer is a `nz-select`, so its dropdown follows the Select section and is at least 112px wide; keep the locale's `items_per_page` short ("/ หน้า"). Set the locale (ng-zorro defaults to Chinese): `provideNzI18n(th_TH)`. Not covered: the page-jump dropdown, quick jumper, simple mode.
 
 ### Tab (Figma page `4033:17725`: tab / Tab Button `4034:247`, Outline Tab `5342:5164`, Tab content `5264:730`)
 
-`nz-tabs`: `nzType="card"` = raised tabs (Figma "tab"), default `line` = 4px rail with a 4px bar (Figma "Outline Tab"). Sizes: `nzSize="large"` / default / `"small"` (card and line 48 / 40 / 32px; card tabs are 4px apart, line tabs touch). Active tab blue, default grey, `[nzDisabled]` on `nz-tab` grey. Dot icon: `<span class="aibox-tab-icon"></span>` in the tab title (`aibox-tab-icon-error` / `aibox-tab-icon-success` for the status icons). `aibox-tabs-fill` on `nz-tabs` makes the tabs share the width. Hover (primary text) is not in Figma. Not covered: vertical / bottom tabs, closable / editable tabs, extra content.
+`nz-tabs`: `nzType="card"` = raised tabs (Figma "tab"), default `line` = 4px rail with a 4px bar (Figma "Outline Tab"). Sizes: `nzSize="large"` / default / `"small"` (card and line 48 / 40 / 32px; card tabs are 4px apart, line tabs touch). Active tab blue, default grey, `[nzDisabled]` on `nz-tab` grey. Dot icon: `<span class="aibox-tab-icon"></span>` in the tab title (`aibox-tab-icon-error` / `aibox-tab-icon-success` for the status icons). `aibox-tabs-fill` on `nz-tabs` makes the tabs share the width. Not covered: vertical / bottom tabs, closable / editable tabs, extra content.
 
 ### Tooltip (Figma page `1145:1134`: tooltip `1145:1157`, tooltip-themed `1145:1219`)
 
