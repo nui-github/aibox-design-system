@@ -80,17 +80,17 @@ import { NzInputNumberModule } from 'ng-zorro-antd/input-number';
       </nz-input-wrapper>
     </app-demo>
 
-    <app-demo title="Search" description="class aibox-search บน nz-input-wrapper = กล่อง 40px (nzSize=&quot;large&quot; = 48px) ไอคอน search 16px · ปุ่ม ค้นหา เป็นปุ่มจาก Button override (aibox-btn-xs / nzSize=&quot;small&quot;)" [code]="search" [ts]="imports">
-      <nz-input-wrapper class="aibox-search" nzAllowClear style="width: 320px">
-        <span nzInputPrefix nz-icon nzType="search"></span>
+    <app-demo title="Search" description="class aibox-search บน icon ใน nzInputPrefix (wrapper ไม่ต้องมี class) = กล่อง 40px (nzSize=&quot;large&quot; = 48px) ไอคอน search 16px · ปุ่ม ค้นหา เป็นปุ่มจาก Button override (aibox-btn-xs / nzSize=&quot;small&quot;)" [code]="search" [ts]="imports">
+      <nz-input-wrapper nzAllowClear style="width: 320px">
+        <i nzInputPrefix class="aibox-search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input nz-input placeholder="Search" [(ngModel)]="searchValue" />
       </nz-input-wrapper>
-      <nz-input-wrapper class="aibox-search" style="width: 320px">
-        <span nzInputPrefix nz-icon nzType="search"></span>
+      <nz-input-wrapper style="width: 320px">
+        <i nzInputPrefix class="aibox-search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input nz-input nzSize="large" placeholder="Large" />
       </nz-input-wrapper>
-      <nz-input-wrapper class="aibox-search" style="width: 320px">
-        <span nzInputPrefix nz-icon nzType="search"></span>
+      <nz-input-wrapper style="width: 320px">
+        <i nzInputPrefix class="aibox-search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         <input nz-input placeholder="Disabled" disabled />
       </nz-input-wrapper>
     </app-demo>
@@ -169,13 +169,13 @@ export class InputPage {
   <span nzInputPrefix nz-icon nzType="heart" nzTheme="fill"></span>
   <input nz-input placeholder="With icon" />
 </nz-input-wrapper>`;
-  protected readonly search = `<!-- ng-zorro 22. In 18: <nz-input-group class="aibox-search" nzPrefixIcon="search" [nzSuffix]="clear"> (register SearchOutline) -->
-<nz-input-wrapper class="aibox-search" nzAllowClear>
-  <span nzInputPrefix nz-icon nzType="search"></span>
+  protected readonly search = `<!-- ng-zorro 22. In 18: <nz-input-group [nzPrefix]="searchIcon" [nzSuffix]="clear"> with the same <i class="aibox-search …"> in the template (register SearchOutline) -->
+<nz-input-wrapper nzAllowClear>
+  <i nzInputPrefix class="aibox-search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
   <input nz-input placeholder="Search" />
 </nz-input-wrapper>
-<nz-input-wrapper class="aibox-search">
-  <span nzInputPrefix nz-icon nzType="search"></span>
+<nz-input-wrapper>
+  <i nzInputPrefix class="aibox-search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
   <input nz-input nzSize="large" placeholder="Large" />
 </nz-input-wrapper>`;
   protected readonly password = `<!-- ng-zorro 22. In 18: <nz-input-group nzSize="large" [nzSuffix]="eye"> with an eye / eye-invisible icon (register EyeOutline, EyeInvisibleOutline) -->

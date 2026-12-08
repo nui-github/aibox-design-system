@@ -51,6 +51,11 @@ const CDN = `https://cdn.jsdelivr.net/gh/nui-github/aibox-design-system@${META.d
       <h2>3. ฟอนต์</h2>
       <p class="p">token ใช้ฟอนต์ <code>IBM Plex Sans Thai</code> (<code>--aibox-font-family-heading-and-body</code>) โปรเจ็คต้องโหลดฟอนต์เอง:</p>
       <app-code-block [code]="font" lang="xml" label="HTML" maxHeight="none" />
+      <p class="p">
+        icon ทุกตัว (ลูกศร select, ปุ่มปิด, ติ๊กถูก, sort ของตาราง ฯลฯ) วาดด้วย glyph ของ <strong>Font Awesome 6.7.2 Free (solid)</strong> แบบเดียวกับ aibox-ui —
+        ต้องโหลดรุ่นนี้ตรงตัว ถ้าไม่โหลด icon จะเป็นสี่เหลี่ยม (Font Awesome 5 ใช้ชื่อฟอนต์ <code>Font Awesome 5 Free</code> ใช้แทนไม่ได้):
+      </p>
+      <app-code-block [code]="fa" lang="xml" label="HTML" maxHeight="none" />
     </section>
 
     <section id="usage">
@@ -138,6 +143,7 @@ export class GettingStarted {
   "src/styles/aibox/ng-zorro-override.css",
   "src/styles.css"
 ]`;
+  protected readonly fa = `<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />`;
   protected readonly font = `<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">`;
@@ -191,9 +197,13 @@ providers: [
     ['aibox-required', 'nz-form-label / nz-checkbox', 'ดอกจันสีแดงนำหน้าข้อความ'],
     ['aibox-th-required', 'th ใน nz-table', 'ดอกจันสีแดงท้ายหัวคอลัมน์ที่จำเป็น'],
     ['aibox-table-actions', 'td ใน nz-table', 'กลุ่มปุ่มการกระทำในแถว ห่างกัน 8px'],
-    ['aibox-empty-icon', 'nz-empty (nzNotFoundImage)', 'icon ในกล่อง 64px แทนภาพ empty'],
+    ['aibox-empty-icon', 'nz-empty (nzNotFoundImage)', 'icon 24px แทนภาพ empty (ส่ง <i class="aibox-empty-icon fa-solid …"> ใน nzNotFoundImage)'],
     ['aibx-tooltip--xsmall', 'nzTooltipOverlayClassName', 'tooltip เล็ก padding 2/8 ข้อความ 12/16'],
     ['aibx-text-*', 'ข้อความทั่วไป', 'class ตัวอักษรตาม Text style ของ Figma (heading / body / caption × regular / medium / bold) ฟอนต์ 35 แบบตาม aibox-ui'],
+    ['aibox-search', 'icon ใน [nzInputPrefix] ของ nz-input-wrapper', 'ใส่ที่ icon (ไม่ใช่ wrapper): กล่อง 20px glyph 16px — <i nzInputPrefix class=\"aibox-search fa-solid fa-magnifying-glass\">'],
+    ['aibox-status-icon (-success / -fail / -warning / -info / -loading)', 'span / i', 'icon สถานะ 40px (glyph 32px) แบบเดียวกับ icon ของ confirm modal; -loading = จุดกระพริบ 3 จุด'],
+    ['aibox-th-info', 'i ใน th', 'icon ข้อมูล (circle-info 12px) ท้ายหัวคอลัมน์'],
+    ['aibx-filter-select (--2xsmall)', 'nz-select', 'ปุ่มตัวกรองสไตล์ Figma filter-select; dropdown ใช้ nzDropdownClassName=\"aibx-filter-select-dropdown\"'],
     ['aibox-menu-icon', 'icon ในแถว nz-menu-item', 'กล่อง 20px สี text/icon-default นำหน้าข้อความในเมนูของการกระทำ'],
     ['aibox-tag-xs / -md / -lg', 'nz-tag', 'ขนาด 2xsmall / medium / large'],
     ['aibox-badge-sm / aibox-badge-lg', 'nz-badge', 'ขนาด small / large (Medium เป็นค่าเริ่มต้น)'],

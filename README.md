@@ -2,6 +2,16 @@
 
 Design tokens (from Figma) and ng-zorro-antd CSS overrides for Ai-BOX, served from jsDelivr.
 
+## Font Awesome 6 (required since v0.60.0)
+
+Every icon (select arrow, clear / close buttons, check marks, pagination arrows, table sort, breadcrumb separator, form error, steps, date picker header, status icons) is drawn as a Font Awesome 6 Free solid glyph in a `::before`, the same as aibox-ui; the ng-zorro svg is hidden. Load exactly 6.7.2 (other 6.x draw some icons slightly differently; Font Awesome 5 uses the font name `Font Awesome 5 Free` and shows squares):
+
+```html
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+```
+
+If the app already loads Font Awesome (the `all` or `solid` set, or npm `@fortawesome/fontawesome-free`), use 6.7.2 and keep the solid (weight 900) set. Check: `document.fonts.check('900 16px "Font Awesome 6 Free"')` must be `true`.
+
 ## Use in a project
 Load **after** ng-zorro-antd's own styles, and pin an exact version. Use ng-zorro's **variable build** (`node_modules/ng-zorro-antd/ng-zorro-antd.variable.min.css`, present in 18.2.1, 19.3.1, 20.4.4, 21.3.3 and 22.1.2) instead of `ng-zorro-antd.min.css` (since v0.58.1): `ng-zorro-override.css` sets ng-zorro's `--ant-*` colour variables to Ai-BOX tokens, so links, text selection, selected table rows, warning status, badge dots and the status icons of message / notification / result / alert that the override does not restyle get Ai-BOX colours. An app that still loads `ng-zorro-antd.min.css` keeps working, but those spots stay Ant's blue / green / red.
 
@@ -236,7 +246,7 @@ Opt-in class `aibox-scrollbar` on any scrolling element: 4px track (`bg/secondar
 Input options (Figma Input page: textarea `1:7232`, search `1:7587`, password box `6581:98500`, assistive text `1:7499`):
 - **Textarea**: `<textarea nz-input>` starts 80px tall (`nzSize="large"` 96px) with a vertical resize handle, padding 8 / 12, 14/24 / 16/26. Giving `rows` yourself replaces the starting height (and keeps `nzAutosize` working: a CSS min-height on the textarea broke its row measuring). `nz-textarea-count [nzMaxCharacterCount]` shows the count under the box, right aligned.
 - **Prefix / suffix**: the affix wrapper (ng-zorro 18 `nz-input-group [nzPrefix]` / `[nzSuffix]` / `nzPrefixIcon`; 22 `nz-input-wrapper` with `nzInputPrefix`, `nzAllowClear`) is drawn like the textfield (border, radius, hover / focus / error / disabled, large 48px). `nzBorderless` now works on Input.
-- **Search**: add `aibox-search` to the wrapper with a `search` prefix icon: 40px box (`nzSize="large"` 48px, 16px icon). The inline ค้นหา button is a Button in the suffix (`aibox-btn-xs` in the small box, `nzSize="small"` in the large one). Register `SearchOutline`.
+- **Search**: put `aibox-search` on the prefix ICON, not the wrapper (v0.60.0; the wrapper needs no class): `<nz-input-wrapper><i nzInputPrefix class="aibox-search fa-solid fa-magnifying-glass" aria-hidden="true"></i><input nz-input /></nz-input-wrapper>` gives a 40px box (`nzSize="large"` 48px, 20px icon box with a 16px glyph). The inline ค้นหา button is a Button in the suffix (`aibox-btn-xs` in the small box, `nzSize="small"` in the large one).
 - **Password**: ng-zorro 22 `nz-input-password` / 18 `nz-input-group [nzSuffix]` with an eye icon (register `EyeOutline`, `EyeInvisibleOutline`), 16px, `state/gray/g-6`.
 - **Label and assistive text**: the text size follows the field size, as in Figma: 12/22 by default (Figma small), 14/24 when the form item holds a large control (`nzSize="large"` Input / Select / Input number / Date picker; detected with `:has()`). `nzExtra` is `text/secondary`, `nzErrorTip` is `text/status/error-100` with a circle-exclamation icon. `aibox-form-small` / `aibox-form-large` on `nz-form-item` force one size (for a control `:has()` does not recognise). Before v0.35.0 the label and assistive text were always 14/24. A label above its field (`nzLayout="vertical"`) sits 4px from the box, as in Figma (ng-zorro: 8px; before v0.36.0), and the required asterisk comes after the label text, 4px away, in `text/status/error-100` at the label's size (it replaces the colon of a required label; before v0.53.5 it was Ant's red asterisk before the label). An Input in error uses `state/form/error` with the `error-outer` ring (v0.53.5: ng-zorro's own error colours had been winning).
 - **Disabled**: the value is `text/secondary`, the placeholder and icons `text/disable` (Figma textfield disabled, filled yes / no); the label and assistive text of a form item holding a disabled Input / Input number / Select / picker are `text/disable` too (selected with `:has()`, so a form item with several controls turns grey as soon as one is disabled). The Date picker's value follows the Input (team decision, Figma has no filled picker). The disabled Select value is unchanged (not checked).

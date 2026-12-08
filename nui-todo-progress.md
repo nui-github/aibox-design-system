@@ -58,3 +58,12 @@ Baseline v0.56.3 (main 1929d84). Harness: cmp.mjs (aibox-css dist vs aibox-ui-0.
 - [x] N67/N68 · disabled option icon / description colours
 - [x] N69 · form label wraps
 - [x] N70 · switch mobile needs aibox-switch-icons
+- [x] N5 · pagination arrow colours + FA chevrons
+- [x] N9–N11 · message bar icon / close box 16, close pressed colour, close position 12/12
+- [x] N12 · table corners 0, sort glyphs in 20 box
+- [x] N15 · select not-found row with face-smile (docs use nzNotFoundContent="ไม่พบข้อมูล")
+- [x] N16 · aibox-empty-icon 24px
+- [x] N17 · all icons as Font Awesome 6.7.2 glyphs (harness: boxes, glyph size, colour, content match aibox-ui on 18–22)
+- [x] N24 · font-smoothing on every glyph rule (body done in N42)
+- [x] N27 · aibox-search on the icon
+- [x] N40 (rest) · aibox-status-icon*, aibox-th-info, aibx-filter-select* ported
