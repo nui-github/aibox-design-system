@@ -1,4 +1,4 @@
-/* aibox-design-system v0.61.0 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.61.1 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
 
@@ -5486,6 +5486,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   background: transparent;
 }
 .ant-steps.ant-steps-dot > .ant-steps-item.ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon {
+  top: 0; /* ng-zorro lifts the current step's icon by -1px, which put its dot off the line's centre */
   background: transparent;
 }
 .ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon > .ant-steps-icon {
