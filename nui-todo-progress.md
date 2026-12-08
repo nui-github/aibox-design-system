@@ -67,3 +67,4 @@ Baseline v0.56.3 (main 1929d84). Harness: cmp.mjs (aibox-css dist vs aibox-ui-0.
 - [x] N24 · font-smoothing on every glyph rule (body done in N42)
 - [x] N27 · aibox-search on the icon
 - [x] N40 (rest) · aibox-status-icon*, aibox-th-info, aibx-filter-select* ported
+- [x] N41 · whole-system recheck (screenshot diff per component at 1100 / 375, popups, non-visual props, 18–22). Fixed: label colon, alert layout + glyph, search spacing, suffix icon box, picker suffix, confirm icon margin. Kept as Figma (recorded in v0.61.0 note): tab line, disabled solid tag, multiple-select disabled placeholder, dpt footer, pagination size select, disabled today, steps default placement.

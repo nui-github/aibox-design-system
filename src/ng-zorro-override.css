@@ -670,6 +670,7 @@ textarea.ant-input.ant-input-lg {
 }
 /* the inner input keeps its own 48px min-height from .ant-input-lg otherwise, and the wrapper grows to 63px */
 .ant-input-affix-wrapper > input.ant-input {
+  align-self: stretch;
   min-height: 0;
   line-height: inherit;
   letter-spacing: inherit;
@@ -755,8 +756,8 @@ textarea.ant-input.ant-input-lg {
 }
 /* Figma Password and Search: the eye / clear icon is a 16px glyph in a 20px icon box that ends 12px (small: 8px) from the box edge, so the
    glyph is 14px (10px) from the edge; the border and padding put it 12px (8px) away. */
-.ant-input-affix-wrapper .ant-input-suffix:has(.anticon-eye, .anticon-eye-invisible, .anticon-close, .anticon-close-circle, .ant-input-clear-icon) {
-  margin-inline-end: 2px;
+.ant-input-affix-wrapper.ant-input-affix-wrapper-lg .ant-input-suffix:has(.anticon-eye, .anticon-eye-invisible, .anticon-close, .anticon-close-circle, .ant-input-clear-icon) {
+  margin-inline-end: 4px;
 }
 .ant-input-affix-wrapper .ant-input-suffix .anticon-eye,
 .ant-input-affix-wrapper .ant-input-suffix .anticon-eye-invisible,
@@ -792,11 +793,6 @@ textarea.ant-input.ant-input-lg {
 }
 .ant-input-affix-wrapper:has(.ant-input-prefix > .aibox-search).ant-input-affix-wrapper-lg {
   min-height: var(--aibox-size-control-height-lg);
-}
-/* Figma search: the icon is a 20px box (16px glyph) at 8px (large 12px) and the text starts 8px after the box, at 36px (large 40px) */
-.ant-input-affix-wrapper:has(.ant-input-prefix > .aibox-search) .ant-input-prefix {
-  margin-inline-start: 2px;
-  margin-inline-end: 10px;
 }
 
 /* Assistive text (nzExtra) and the error line (nzErrorTip) under a field */
@@ -4370,9 +4366,8 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   box-shadow: 0 0 0 var(--aibox-size-focus-ring) var(--aibox-color-state-form-active-outer);
 }
 .ant-picker .ant-picker-suffix {
-  margin-inline-end: 2px;
   color: var(--aibox-color-text-icon-default);
-  font-size: 16px;
+  font-size: 14px;
 }
 .ant-picker.ant-picker-status-error:not(.ant-picker-disabled),
 .ant-picker.ant-picker-status-error:not(.ant-picker-disabled):hover {
@@ -6827,4 +6822,84 @@ nz-spin:not(.ant-spin-nested-loading) > div > .ant-spin .ant-spin-text {
 .ant-table-wrapper.ant-table-wrapper .ant-table-container table > thead > tr:first-child > *:first-child,
 .ant-table-wrapper.ant-table-wrapper .ant-table-container table > thead > tr:first-child > *:last-child {
   border-radius: 0;
+}
+
+/* No colon after any label (aibox-ui; Figma has none) */
+.ant-form-item .ant-form-item-label > label::after {
+  content: none;
+}
+
+/* Alert layout (flex, gap 8, aibox-ui) */
+.ant-alert {
+  --_bg: var(--aibox-color-bg-status-info-100);
+  --_ic: var(--aibox-color-text-status-info-200);
+  --_glyph: none;
+  font-family: var(--aibox-font-family-heading-and-body);
+  font-size: var(--aibox-font-size-body-body-lg);
+  font-weight: 400;
+  line-height: 26px;
+  letter-spacing: 0;
+  display: flex;
+  gap: var(--aibox-spacing-2);
+  align-items: flex-start;
+  box-sizing: border-box;
+  padding: var(--aibox-spacing-2) var(--aibox-spacing-3);
+  border: 0;
+  border-radius: var(--aibox-radius-2);
+  background: var(--_bg);
+  color: var(--aibox-color-text-primary);
+  box-shadow: var(--aibox-shadow-base-raise-modal);
+}
+
+.ant-alert .ant-alert-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.ant-alert .ant-alert-message {
+  color: var(--aibox-color-text-primary);
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.ant-alert .ant-alert-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 26px;
+  margin: 0;
+  font-size: 0;
+}
+
+.ant-alert .ant-alert-action {
+  display: flex;
+  flex: none;
+  align-self: flex-start;
+  margin: 1px 0 0;
+}
+.ant-alert.ant-alert-success .ant-alert-icon {
+  --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='64 64 896 896'%3E%3Cpath d='M699 353h-46.9c-10.2 0-19.9 4.9-25.9 13.3L469 584.3l-71.2-98.8c-6-8.3-15.6-13.3-25.9-13.3H325c-6.5 0-10.3 7.4-6.5 12.7l124.6 172.8a31.8 31.8 0 0051.7 0l210.6-292c3.9-5.3.1-12.7-6.4-12.7z'/%3E%3Cpath d='M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z'/%3E%3C/svg%3E");
+}
+
+.ant-alert.ant-alert-info .ant-alert-icon {
+  --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='64 64 896 896'%3E%3Cpath d='M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z'/%3E%3Cpath d='M464 336a48 48 0 1096 0 48 48 0 10-96 0zm72 112h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8h48c4.4 0 8-3.6 8-8V456c0-4.4-3.6-8-8-8z'/%3E%3C/svg%3E");
+}
+
+.ant-alert.ant-alert-warning .ant-alert-icon {
+  --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='64 64 896 896'%3E%3Cpath d='M512 64C264.6 64 64 264.6 64 512s200.6 448 448 448 448-200.6 448-448S759.4 64 512 64zm0 820c-205.4 0-372-166.6-372-372s166.6-372 372-372 372 166.6 372 372-166.6 372-372 372z'/%3E%3Cpath d='M464 688a48 48 0 1096 0 48 48 0 10-96 0zm24-112h48c4.4 0 8-3.6 8-8V296c0-4.4-3.6-8-8-8h-48c-4.4 0-8 3.6-8 8v272c0 4.4 3.6 8 8 8z'/%3E%3C/svg%3E");
+}
+
+.ant-alert.ant-alert-error .ant-alert-icon {
+  --_glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='64 64 896 896'%3E%3Cpath d='M512 64c247.4 0 448 200.6 448 448S759.4 960 512 960 64 759.4 64 512 264.6 64 512 64zm0 76c-205.4 0-372 166.6-372 372s166.6 372 372 372 372-166.6 372-372-166.6-372-372-372zm128.01 198.83c.03 0 .05.01.09.06l45.02 45.01a.2.2 0 01.05.09.12.12 0 010 .07c0 .02-.01.04-.05.08L557.25 512l127.87 127.86a.27.27 0 01.05.06v.02a.12.12 0 010 .07c0 .03-.01.05-.05.09l-45.02 45.02a.2.2 0 01-.09.05.12.12 0 01-.07 0c-.02 0-.04-.01-.08-.05L512 557.25 384.14 685.12c-.04.04-.06.05-.08.05a.12.12 0 01-.07 0c-.03 0-.05-.01-.09-.05l-45.02-45.02a.2.2 0 01-.05-.09.12.12 0 010-.07c0-.02.01-.04.06-.08L466.75 512 338.88 384.14a.27.27 0 01-.05-.06l-.01-.02a.12.12 0 010-.07c0-.03.01-.05.05-.09l45.02-45.02a.2.2 0 01.09-.05.12.12 0 01.07 0c.02 0 .04.01.08.06L512 466.75l127.86-127.86c.04-.05.06-.06.08-.06a.12.12 0 01.07 0z'/%3E%3C/svg%3E");
+}
+
+.ant-modal-confirm.aibox-modal-compact .ant-modal-confirm-body > .anticon {
+  margin-bottom: var(--aibox-spacing-2);
+}
+
+.ant-modal-confirm .ant-modal-confirm-body > .anticon {
+  margin-bottom: var(--aibox-spacing-1);
+  color: var(--aibox-color-text-status-warning-200);
 }
