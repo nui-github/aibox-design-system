@@ -5485,6 +5485,7 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   background: transparent;
 }
 .ant-steps.ant-steps-dot > .ant-steps-item.ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon {
+  top: 0; /* ng-zorro lifts the current step's icon by -1px, which put its dot off the line's centre */
   background: transparent;
 }
 .ant-steps.ant-steps-dot > .ant-steps-item > .ant-steps-item-container > .ant-steps-item-icon > .ant-steps-icon {
