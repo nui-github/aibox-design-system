@@ -21,3 +21,18 @@ Baseline v0.56.3 (main 1929d84). Harness: cmp.mjs (aibox-css dist vs aibox-ui-0.
 - [x] N23 · focus-visible rings: .ant-btn, pagination item/link (alert close, icon btn, form label action wait for their items)
 - [x] N24 · body -webkit-font-smoothing + .ant-btn font-feature-settings (FA ::before smoothing waits for N17)
 - [ ] N25 · SKIPPED: Figma 1:5516 knob shadow is 0 0 0 0 rgba(0,0,0,.04) (spread 0) = current token; aibox-ui's 1px spread differs from master
+- [x] N26 · site steps.ts: padding-top removed from nz-steps (dot layout no longer needs it; demo height = master)
+- [ ] N27 · deferred: Font Awesome batch (aibox-search icon class)
+- [x] N28 · nz-form-item: label above field by default (label padding 0 0 4, extra/explain margin-top 4); horizontal layout unchanged
+- [x] N29 · tag default radius 4 (aibox-tag-round kept); aibox-tag-xs padding 2/8/0 as aibox-ui
+- [x] N30 · alert default shadow raise-modal; aibox-alert-flat none; aibox-alert-bar none
+- [x] N31 · checkbox / radio label 14/24, 8px before the text
+- [x] N32 · pagination size changer: select box, item, arrow colours as aibox-ui (arrow glyph size waits for FA batch); classes aibox-pagination / -size / -select
+- [x] N33 · vertical steps description max-width none (horizontal label-vertical keeps Figma 140px; recorded difference)
+- [x] N34 · calendar colours rgba(0,0,0,.88) / .25 / line .06, hover #F5F5F5 as the todo text (harness shows ref line rgb(240,240,240) on the measured header element; the written value is kept)
+- [x] N35 · form error row heights
+- [x] N36 · aibox-time-picker-fit (<768px) + docs demo + Getting started row (--aibox-time-field-width allow-listed in check.mjs)
+- [x] N37 · aibox-tab-icon 16px box (glyph 12), tag avatar icon 16px box
+- [x] N38 · dropdown menu of actions is the default; popover look behind aibox-dropdown-popover; aibox-menu-icon
+- [x] N39 · steps dot: aibox-ui layout (10px box, dot 8 / current 10, halves of the line, content width 100%); v0.56.3 --_cw rules removed
+- [x] N43 · pagination max 3 page buttons

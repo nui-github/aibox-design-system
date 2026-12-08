@@ -34,7 +34,7 @@ const starts = [
   ['message', /^\/\* Message \/ Snackbar\./m],
   ['modal', /^\/\* Modal \/ dialog\./m],
   ['empty', /^\/\* Empty\. Source/m],
-  ['dropdown', /^\/\* Dropdown menu \(popover submenu\)\./m],
+  ['dropdown', /^\/\* Dropdown menu, popover look/m],
   ['scrollbar', /^\/\* Scrollbar\. Source/m],
   ['drawer', /^\/\* Drawer\. Source/m],
   ['table', /^\/\* Table\. Source/m],

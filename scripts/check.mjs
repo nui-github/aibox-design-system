@@ -5,10 +5,18 @@ const tokens = await readFile('dist/tokens.css', 'utf8');
 const override = await readFile('dist/ng-zorro-override.css', 'utf8');
 const defined = new Set([...tokens.matchAll(/(--aibox-[\w-]+)\s*:/g)].map(m => m[1]));
 const used = new Set([...override.matchAll(/var\((--aibox-[\w-]+)/g)].map(m => m[1]));
+// set by the app at runtime, not design tokens
+const runtimeVars = new Set(['--aibox-time-field-width']);
 const errors = [];
-for (const v of used) if (!defined.has(v)) errors.push(`undefined token: ${v}`);
+for (const v of used) if (!defined.has(v) && !runtimeVars.has(v)) errors.push(`undefined token: ${v}`);
 const stripped = override.replace(/\/\*[\s\S]*?\*\//g, '');
 if (/#[0-9a-fA-F]{3,8}\b/.test(stripped)) errors.push('hard-coded color in ng-zorro-override.css');
+// a block left open by a copy-paste error makes the browser drop every rule after it (v0.57.1 nearly shipped one)
+{
+  const noStr = stripped.replace(/"[^"\n]*"|'[^'\n]*'/g, '');
+  const open = (noStr.match(/{/g) || []).length, close = (noStr.match(/}/g) || []).length;
+  if (open !== close) errors.push(`ng-zorro-override.css: ${open} "{" but ${close} "}" (a rule is not closed)`);
+}
 
 // Docs site stays in step with the override: every component section ("Source: Figma" header) must be
 // registered in site/scripts/gen-data.mjs and have a page + route + menu entry.

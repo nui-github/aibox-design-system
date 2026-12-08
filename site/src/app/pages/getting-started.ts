@@ -162,6 +162,7 @@ providers: [
 <nz-tag nzColor="success">Approved</nz-tag>`;
   protected readonly classes: string[][] = [
     ['aibox-btn-subsidiary', 'nz-button', 'ปุ่ม subsidiary (ทุก type)'],
+    ['aibox-time-picker-fit', 'nzPopupClassName ของ nz-time-picker', 'จอ < 768px แผงกว้างเท่าช่อง (ต้องตั้ง --aibox-time-field-width ตอนเปิดแผง)'],
     ['aibox-btn-white', 'nz-button', 'ปุ่ม contained-white: พื้นขาวไม่มีขอบ (+ aibox-btn-subsidiary / nzDanger)'],
     ['aibox-btn-xs', 'nz-button', 'ขนาด xsmall (24px)'],
     ['aibox-sm / aibox-lg', 'nz-checkbox, nz-radio (label)', 'ขนาด small / large'],
@@ -181,7 +182,9 @@ providers: [
     ['aibox-select-naming', 'nz-select nzMode="multiple" + [nzCustomTemplate]', 'แท็กชื่อคน (avatar + ชื่อ) ใน Select หลายค่า: สูง 24px ขนาดปกติ, 30px กับ nzSize="large"'],
     ['aibox-select-list', 'nz-select + aibox-select-naming', 'มุมมองรายการของ Tag Selection: หนึ่งแท็กต่อบรรทัด กว้างเต็มกล่อง ชื่อดันปุ่ม × ไปชิดขวา (ไม่ใส่ = มุมมองคอลัมน์ แท็กเรียงต่อกัน)'],
     ['aibox-select-scroll', 'nz-select nzMode="multiple"', 'กล่องสูงสุด 420px แล้วเลื่อน (scrollbar 4px ตาม Figma) ปรับความสูงด้วย style="--_select-max-h: 340px"'],
-    ['aibox-dropdown-actions', 'nz-menu ใน nz-dropdown', 'เมนูของการกระทำ (Figma Navigation > Dropdown Menu): กว้างอย่างน้อย 216px, แถวสูง 50px, hover พื้น bg/secondary, ไอคอน 20px นำหน้า, disabled สีเทา; ไม่ใส่ = หน้าตา popover submenu เดิม'],
+    ['aibox-dropdown-popover', 'nz-menu ใน nz-dropdown', 'หน้าตา popover submenu (Figma Popover): พื้นขาว มุม 8 แถว 14/24 หัวข้อกลุ่มพื้นเทา · ไม่ใส่ = เมนูของการกระทำ'],
+    ['aibox-dropdown-actions', 'nz-menu ใน nz-dropdown', 'ชื่อเดิม ใส่หรือไม่ใส่ก็เหมือนกัน (เมนูของการกระทำเป็นค่าเริ่มต้นตั้งแต่ v0.58.0)'],
+    ['aibox-menu-icon', 'icon ในแถว nz-menu-item', 'กล่อง 20px สี text/icon-default นำหน้าข้อความในเมนูของการกระทำ'],
     ['aibox-tag-xs / -md / -lg', 'nz-tag', 'ขนาด 2xsmall / medium / large'],
     ['aibox-badge-sm / aibox-badge-lg', 'nz-badge', 'ขนาด small / large (Medium เป็นค่าเริ่มต้น)'],
     ['aibox-badge-icon', 'nz-badge', 'badge ไอคอนวงกลมสีน้ำเงิน (ใช้กับ [nzCount] เป็น template)'],
