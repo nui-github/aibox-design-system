@@ -2098,6 +2098,19 @@ a.ant-btn.aibox-btn-xs {
   width: 24px;
   height: 24px;
 }
+/* An avatar with an nz-icon shows the solid Font Awesome user glyph (as in a Select); the nz-icon itself is hidden. A letter avatar is untouched. */
+.aibox-tag-avatar:has(> .anticon) > .anticon {
+  display: none;
+}
+.aibox-tag-avatar:has(> .anticon)::before {
+  content: "\f007";
+  font-family: "Font Awesome 6 Free";
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+}
 .aibox-tag-avatar .anticon {
   display: inline-flex;
   align-items: center;
