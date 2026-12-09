@@ -28,7 +28,7 @@
           "offsetX": "0px",
           "offsetY": "0px",
           "blur": "0px",
-          "spread": "0px"
+          "spread": "1px"
         },
         {
           "color": "#00000026",
@@ -45,7 +45,7 @@
           "spread": "0px"
         }
       ],
-      "$description": "Figma switch (node 1:5516) Knob: 0 0 0 0 .04, 0 3px 8px .15, 0 3px 1px .06 (alpha rounded to 8-bit)."
+      "$description": "Figma switch (node 1:5516) Knob (1:5518, 1:5520, 10785:73758, 10785:73760, read from node.effects with the Plugin API): 0 0 0 1px .04, 0 3px 8px .15, 0 3px 1px .06 (alpha rounded to 8-bit). The first layer has blur 0 and spread 1: a 1px ring around the knob."
     }
   },
   "divider": {

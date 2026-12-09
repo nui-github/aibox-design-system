@@ -42,14 +42,12 @@ export class Example {
       </nz-select>
     </app-demo>
 
-    <app-demo title="Rows with description" description="nz-option nzCustomContent + aibox-option / -icon / -text / -title / -desc (ชุดเดียวกับ Cascader) · แถวสูง 74px · ใส่ aibox-select-dropdown--small ได้ 62px (หัวข้อ 14/24 คำอธิบาย 12/22)" [code]="described" [ts]="imports">
+    <app-demo title="Rows with description" description="nz-option nzCustomContent + aibox-option-icon / aibox-option-title (คำอธิบาย aibox-option-desc อยู่ใน title) · ไม่ต้องมี wrapper aibox-option / aibox-option-text (เลิกใช้แล้ว ยังทำงานอยู่เพื่อแอปเก่า ใช้ต่อใน Cascader) · แถวสูง 74px · ใส่ aibox-select-dropdown--small ได้ 62px (หัวข้อ 14/24 คำอธิบาย 12/22)" [code]="described" [ts]="imports">
       <nz-select nzNotFoundContent="ไม่พบข้อมูล" [(ngModel)]="a" nzPlaceHolder="Select" [nzOptionHeightPx]="74" style="width: 280px">
         @for (o of options; track o) {
           <nz-option [nzValue]="o" [nzLabel]="o" nzCustomContent>
-            <span class="aibox-option">
-              <span class="aibox-option-icon"><nz-icon nzType="smile" nzTheme="outline" /></span>
-              <span class="aibox-option-text"><span class="aibox-option-title">{{ o }}</span><span class="aibox-option-desc">Description of {{ o }}</span></span>
-            </span>
+            <span class="aibox-option-icon"><nz-icon nzType="smile" nzTheme="outline" /></span>
+            <span class="aibox-option-title">{{ o }}<span class="aibox-option-desc">Description of {{ o }}</span></span>
           </nz-option>
         }
       </nz-select>
@@ -146,13 +144,8 @@ export class SelectPage {
 </nz-select>`;
   protected readonly described = `<nz-select nzNotFoundContent="ไม่พบข้อมูล" [(ngModel)]="value" nzPlaceHolder="Select" [nzOptionHeightPx]="74">
   <nz-option nzValue="a" nzLabel="Draft" nzCustomContent>
-    <span class="aibox-option">
-      <span class="aibox-option-icon"><nz-icon nzType="smile" nzTheme="outline" /></span>
-      <span class="aibox-option-text">
-        <span class="aibox-option-title">Draft</span>
-        <span class="aibox-option-desc">Not yet submitted</span>
-      </span>
-    </span>
+    <span class="aibox-option-icon"><nz-icon nzType="smile" nzTheme="outline" /></span>
+    <span class="aibox-option-title">Draft<span class="aibox-option-desc">Not yet submitted</span></span>
   </nz-option>
 </nz-select>`;
   protected readonly sizes = `<nz-select nzNotFoundContent="ไม่พบข้อมูล" [(ngModel)]="value" nzPlaceHolder="Select" [nzOptionHeightPx]="50">
