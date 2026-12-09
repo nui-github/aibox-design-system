@@ -6259,6 +6259,10 @@ nz-spin:not(.ant-spin-nested-loading) > div > .ant-spin .ant-spin-text {
   -webkit-font-smoothing: antialiased;
 }
 
+/* the avatar in a Select shows one Font Awesome user glyph; the nz-icon inside the markup is hidden (otherwise two icons overlap, as in aibox-ui) */
+.ant-select .aibox-tag-avatar > * {
+  display: none;
+}
 .ant-select .aibox-tag-avatar::before {
   content: "\f007";
   font-family: "Font Awesome 6 Free";
