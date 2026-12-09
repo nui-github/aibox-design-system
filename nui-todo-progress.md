@@ -68,3 +68,13 @@ Baseline v0.56.3 (main 1929d84). Harness: cmp.mjs (aibox-css dist vs aibox-ui-0.
 - [x] N27 · aibox-search on the icon
 - [x] N40 (rest) · aibox-status-icon*, aibox-th-info, aibx-filter-select* ported
 - [x] N41 · whole-system recheck (screenshot diff per component at 1100 / 375, popups, non-visual props, 18–22). Fixed: label colon, alert layout + glyph, search spacing, suffix icon box, picker suffix, confirm icon margin. Kept as Figma (recorded in v0.61.0 note): tab line, disabled solid tag, multiple-select disabled placeholder, dpt footer, pagination size select, disabled today, steps default placement.
+
+## รอบ 0.62.1 (nui-todo-for-aibox-css-0.62.1.md)
+- [x] N71 · Switch iOS knob shadow: Figma อ่านจาก node.effects (Plugin API) ทั้ง 4 Knob (1:5518, 1:5520, 10785:73758, 10785:73760) ได้ 0 0 0 1px .04 / 0 3 8 0 .15 / 0 3 1 0 .06 → tokens/component.json spread 1px (รอบก่อน N25 ข้ามผิดเพราะเครื่องมืออ่านตัด spread)
+- [x] N72 · `<i class="fa-…">` ในปุ่มและ tag: ปุ่มใช้กฎ .anticon เดียวกัน, tag ใช้ `.ant-tag > .anticon:not(close), > i[class*=fa-]` 16×16 / 12px (ปุ่ม 6 แบบ, tag 7 แบบวัดแล้วเท่า aibox-ui บน 22.1.2 และ 18–21 ยกเว้น margin-right ของ tag ดู N79)
+- [x] N73 · checkbox ในคอลัมน์เลือกแถว: กล่อง 14 เส้น 1.5 มุม 2 กรอบ 20×20 (แถวหัว 48 แถวข้อมูล 58 เท่าเดิม) · ตำแหน่งแนวตั้งของ checkbox ในหัวตารางคงตาม Figma 10893:1099 (y=14 ของ 48) ซึ่ง aibox-ui วางสูงกว่า 2.5px
+- [x] N74 · Select nzPrefix: กล่อง 16 glyph 12 สี icon-default (error = form-error) ห่าง 8 · วัดเท่า aibox-ui บน 20–22 (18/19 ไม่มี nzPrefix)
+- [x] N75 · Password disabled: icon ตาสี #BBBEC4 (button/base/text/disable) วัดบน 22 และ 18/20
+- [x] N76 · aibox-tag-naming(-sm): radius 100px
+- [x] N77 · site select.ts + getting-started.ts + README ใช้ markup aibox-option-icon / aibox-option-title > aibox-option-desc · cascader.ts ยังใช้ wrapper เดิม เพราะ aibox-ui ไม่มี style ของ Cascader และ CSS ของแถว Cascader รองรับเฉพาะ wrapper
+- [x] N78 · td vertical-align: middle

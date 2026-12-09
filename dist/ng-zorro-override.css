@@ -1,4 +1,4 @@
-/* aibox-design-system v0.62.1 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.63.0 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
 
@@ -766,6 +766,11 @@ textarea.ant-input.ant-input-lg {
 .ant-input-affix-wrapper .ant-input-suffix .anticon-close-circle {
   color: var(--aibox-color-state-gray-g-6-default);
 }
+.ant-input-affix-wrapper.ant-input-affix-wrapper-disabled .ant-input-suffix .anticon-eye,
+.ant-input-affix-wrapper.ant-input-affix-wrapper-disabled .ant-input-suffix .anticon-eye-invisible,
+.ant-input-affix-wrapper-disabled .ant-input-password-icon {
+  color: var(--aibox-color-button-base-text-disable); /* Figma password box state=disabled: the eye uses button/base/text/disable */
+}
 .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled) .ant-input-suffix .anticon-eye,
 .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled) .ant-input-suffix .anticon-eye-invisible,
 .ant-input-affix-wrapper:not(.ant-input-affix-wrapper-disabled) .ant-input-suffix .anticon-close,
@@ -1073,6 +1078,7 @@ textarea.ant-input.ant-input-lg {
   margin-left: 0;
 }
 /* Figma button icon-left / icon-right: a 16x16 icon box with a 12px glyph on every button size, 8px from the text (4px on small and xsmall) */
+.ant-btn > i[class*=fa-],
 .ant-btn > .anticon {
   display: inline-flex;
   flex: none;
@@ -2031,8 +2037,10 @@ a.ant-btn.aibox-btn-xs {
   padding: var(--aibox-spacing-1) var(--aibox-spacing-2);
 }
 .ant-tag.ant-tag > .ant-tag-close-icon.ant-tag-close-icon,
-.ant-tag.ant-tag:has(> .ant-tag-close-icon) > .anticon:not(.ant-tag-close-icon) {
+.ant-tag.ant-tag > .anticon:where(:not(.ant-tag-close-icon)),
+.ant-tag.ant-tag > i[class*=fa-] {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   width: 16px;
@@ -2040,6 +2048,7 @@ a.ant-btn.aibox-btn-xs {
   margin: 0; /* ant adds 7px after a leading icon (span + .anticon): the gap is the tag's 4px */
   color: inherit;
   font-size: 12px;
+  line-height: 1;
 }
 .ant-tag > .ant-tag-close-icon {
   cursor: pointer;
@@ -2047,7 +2056,7 @@ a.ant-btn.aibox-btn-xs {
 .ant-tag > .ant-tag-close-icon:hover {
   color: inherit;
 }
-.ant-tag:has(> .ant-tag-close-icon) > .anticon + span {
+.ant-tag.ant-tag > .anticon + span {
   margin-inline-start: 0;
 }
 /* Naming tag: avatar + name (+ x) */
@@ -2055,6 +2064,7 @@ a.ant-btn.aibox-btn-xs {
   --_fg: var(--aibox-color-text-primary);
   gap: var(--aibox-spacing-2);
   padding: 0 var(--aibox-spacing-3) 0 0;
+  border-radius: var(--aibox-radius-20); /* Figma tag/closable naming round: a full capsule (a plain tag is 4px) */
   font-size: var(--aibox-typography-body-body-bold-font-size);
   line-height: var(--aibox-typography-body-body-bold-line-height);
   letter-spacing: var(--aibox-typography-body-body-bold-letter-spacing);
@@ -3847,6 +3857,7 @@ nz-alert.aibox-alert-bar {
 .ant-table-wrapper .ant-table-tbody > tr > td {
   height: 58px;
   padding: var(--aibox-spacing-2);
+  vertical-align: middle; /* a row with a multi-line cell keeps the other cells centred (ng-zorro / the browser default is top) */
   border-bottom: 1px solid var(--aibox-color-border-primary);
   background: var(--aibox-color-bg-primary);
   font-size: var(--aibox-typography-body-body-lg-regular-font-size);
@@ -3899,14 +3910,21 @@ a.ant-btn.aibox-btn-nopad.ant-btn-lg {
   display: flex; /* ng-zorro: inline-flex, whose baseline gap added ~5px to the head row (52.8 instead of 48) */
 }
 .ant-table-wrapper .ant-table-selection-column .ant-checkbox-wrapper {
+  /* Figma table cells use checkbox size=small: 20px frame, 14px box, 1.5px line, 2px corners (the same variables as .aibox-sm) */
+  --_box: 14px;
+  --_bw: 1.5px;
+  --_rad: 2px;
+  --_sq: 6px;
+  --_dash: 6px;
+  --_dash-t: 1.5px;
   --_frame: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 20px;
-  height: 24px;
+  height: 20px;
   margin: 0;
-  line-height: 24px;
+  line-height: 20px;
 }
 
 /* Table helpers (aibox-ui 0.1.12): a red * after a required column title, and a group of action buttons in a cell (no gap) */
@@ -6906,4 +6924,24 @@ nz-spin:not(.ant-spin-nested-loading) > div > .ant-spin .ant-spin-text {
 .ant-modal-confirm .ant-modal-confirm-body > .anticon {
   margin-bottom: var(--aibox-spacing-1);
   color: var(--aibox-color-text-status-warning-200);
+}
+
+/* Select with a leading icon (nzPrefix). Figma select property icon: a 16x16 box, 12px glyph in text/icon-default (state/form/error on an error select),
+   8px before the text. ng-zorro's own rule is .ant-select:not(.ant-select-customize-input) .ant-select-selector .ant-select-prefix { margin-inline-end: 4px } */
+.ant-select .ant-select-prefix {
+  color: var(--aibox-color-text-icon-default);
+  font-size: 12px;
+}
+.ant-select.ant-select:not(.ant-select-customize-input) .ant-select-selector .ant-select-prefix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: var(--aibox-spacing-2);
+  line-height: 1;
+}
+.ant-select-status-error .ant-select-prefix {
+  color: var(--aibox-color-state-form-error);
 }

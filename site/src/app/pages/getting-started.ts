@@ -231,7 +231,7 @@ providers: [
     ['aibox-search', 'nz-input-wrapper (22) / nz-input-group (18) with a search prefix icon', 'ช่องค้นหา: กล่อง 40px (nzSize="large" = 48px) ไอคอน 16px'],
     ['aibox-form-small', 'nz-form-item', 'บังคับ label, ข้อความช่วย และตัวนับของ textarea เป็น 12/22 (ค่าเริ่มต้นของช่องขนาดปกติอยู่แล้ว)'],
     ['aibox-form-large', 'nz-form-item', 'บังคับ label, ข้อความช่วย และตัวนับของ textarea เป็น 14/24 (ปกติเป็นเองเมื่อมีช่อง nzSize="large")'],
-    ['aibox-option (-icon / -text / -title / -desc)', 'nzOptionRender ของ nz-cascader, nzCustomContent ของ nz-option (Select)', 'แถวสองบรรทัด: ไอคอนซ้าย หัวข้อ และคำอธิบาย (สูง 74px)'],
+    ['aibox-option-icon / aibox-option-title > aibox-option-desc', 'nzCustomContent ของ nz-option (Select): ไอคอนและหัวข้อเป็นลูกตรงของ option คำอธิบายอยู่ใน title (aibox-option / aibox-option-text เลิกใช้ ยังใช้ใน nzOptionRender ของ nz-cascader)', 'แถวสองบรรทัด: ไอคอนซ้าย หัวข้อ และคำอธิบาย (สูง 74px)'],
     ['aibox-tag-disabled', 'nz-tag (สถานะและ checkable)', 'หน้าตา disabled (พื้น #F1F2F3 ตัวอักษร #BBBEC4, ทั้งแบบอ่อนและเข้ม; ต้องกันคลิกเอง)'],
     ['aibox-modal-cta-vertical / -checkbox / -combine', 'nzClassName ของ modal', 'ปุ่มท้ายแบบแนวตั้ง / ปุ่ม + checkbox / ผสม (สองปุ่มคู่ แล้วปุ่มเต็มความกว้าง)'],
   ];
