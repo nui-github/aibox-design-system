@@ -1,4 +1,4 @@
-/* aibox-design-system v0.64.0 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.64.1 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
 
@@ -6260,6 +6260,10 @@ nz-spin:not(.ant-spin-nested-loading) > div > .ant-spin .ant-spin-text {
   -webkit-font-smoothing: antialiased;
 }
 
+/* the avatar in a Select shows one Font Awesome user glyph; the nz-icon inside the markup is hidden (otherwise two icons overlap, as in aibox-ui) */
+.ant-select .aibox-tag-avatar > * {
+  display: none;
+}
 .ant-select .aibox-tag-avatar::before {
   content: "\f007";
   font-family: "Font Awesome 6 Free";
