@@ -638,7 +638,6 @@ textarea.ant-input.ant-input-lg {
 }
 
 .ant-input-textarea-show-count::after {
-  margin-top: var(--aibox-spacing-1);
   color: var(--aibox-color-text-secondary);
   font-family: var(--aibox-font-family-heading-and-body);
   font-size: var(--_form-fs, var(--aibox-typography-body-body-regular-font-size));
@@ -1560,6 +1559,15 @@ a.ant-btn.aibox-btn-xs {
   min-height: 0;
   margin: 0;
 }
+/* The search input item takes the rest of the row (min 24px) and wraps to a new row when the tags fill it, as in aibox-ui (a disabled Select
+   keeps that empty row too) */
+.ant-select.ant-select.ant-select.ant-select-multiple .ant-select-selection-overflow-item.ant-select-selection-overflow-item-suffix {
+  flex: 1 1 24px;
+  height: 24px; /* 24 also beside the 30px tags of a large Select, so a wrapped input row is 24 high */
+}
+.ant-select.ant-select.ant-select.ant-select.ant-select-multiple .ant-select-selection-overflow-item-suffix :is(.ant-select-selection-search, .ant-select-selection-search-input, .ant-select-selection-search-mirror) {
+  height: 24px;
+}
 .ant-select.ant-select.ant-select.ant-select.ant-select.ant-select.ant-select-multiple .ant-select-selection-item {
   box-sizing: border-box;
   height: var(--_tag-h, 24px);
@@ -1574,9 +1582,10 @@ a.ant-btn.aibox-btn-xs {
   line-height: 24px;
   letter-spacing: var(--aibox-typography-component-xs-letter-spacing);
   align-items: center;
+  gap: var(--aibox-spacing-1); /* tag text to the x (a disabled tag has no x, so no 4px of empty space) */
 }
 .ant-select.ant-select-multiple .ant-select-selection-item-content {
-  margin-inline-end: var(--aibox-spacing-1);
+  margin-inline-end: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1954,7 +1963,7 @@ a.ant-btn.aibox-btn-xs {
   display: inline-flex;
   align-items: center;
   gap: var(--aibox-spacing-1);
-  margin-right: var(--aibox-spacing-2);
+  margin: 0;
   padding: var(--aibox-spacing-1) var(--aibox-spacing-2);
   font-family: var(--aibox-font-family-heading-and-body);
   font-size: var(--aibox-typography-component-sm-font-size);
