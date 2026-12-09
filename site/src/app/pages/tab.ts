@@ -75,7 +75,7 @@ const IMPORTS = `import { NzTabsModule } from 'ng-zorro-antd/tabs';
 
     <app-css-panel id="tab" />
   `,
-  styles: `.col { display: grid; gap: var(--aibox-spacing-6); width: 100%; }`,
+  styles: `.col { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--aibox-spacing-6); width: 100%; }`,
 })
 export class TabPage {
   protected readonly imports = IMPORTS;
