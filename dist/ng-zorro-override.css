@@ -1,4 +1,4 @@
-/* aibox-design-system v0.64.2 - requires tokens.css; load after ng-zorro-antd styles */
+/* aibox-design-system v0.64.3 - requires tokens.css; load after ng-zorro-antd styles */
 /* Targets ng-zorro-antd 18.x. Source: Figma "i-BOX Design System" > textfield (node 1:7052).
    Same specificity as ant; wins by load order (load after ng-zorro styles). */
 
@@ -2099,11 +2099,13 @@ a.ant-btn.aibox-btn-xs {
   width: 24px;
   height: 24px;
 }
-/* An avatar with an nz-icon shows the solid Font Awesome user glyph (as in a Select); the nz-icon itself is hidden. A letter avatar is untouched. */
-.aibox-tag-avatar:has(> .anticon) > .anticon {
+/* The nz-icon "user" in an avatar shows the solid Font Awesome user glyph (as in a Select): its svg is hidden and the glyph is drawn on the icon
+   itself (no :has(), works in older browsers). A letter avatar and other icons are untouched. */
+.aibox-tag-avatar .anticon-user svg {
   display: none;
 }
-.aibox-tag-avatar:has(> .anticon)::before {
+.aibox-tag-avatar .anticon-user::before {
+  display: inline-block; /* ng-zorro hides .anticon::before */
   content: "\f007";
   font-family: "Font Awesome 6 Free";
   font-size: 12px;
