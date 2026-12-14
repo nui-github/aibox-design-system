@@ -42,7 +42,7 @@
 - ไม่ลบ `nz-icon` ออกจาก avatar ใน demo และต้องเป็น `nzType="user"` (กฎใช้ `.aibox-tag-avatar .anticon-user`) ไอคอนชนิดอื่นใน avatar จะเป็นไอคอนเส้นปกติ
 - ไม่มี `aibox-option` / `aibox-option-text` ใน demo Select (ใน Cascader ใช้ได้) ใช้ `aibox-option-icon` + `aibox-option-title` > `aibox-option-desc`
 - `overflow-wrap: anywhere` ใน `demo.ts`, `grid-template-columns: minmax(0, 1fr)` ใน `tab.ts`
-- ไม่ใส่ `nzLabelPlacement` ใน demo Steps ที่ไม่ใช่ dot
+- demo Steps "Size และ Dot" ต้องไม่ใส่ `nzLabelPlacement` (พร้อมหมายเหตุ: ตั้งแต่ v0.62.0 ข้อความอยู่ใต้ไอคอนเสมอ ไม่ต้องใส่) demo อื่นจะใส่ `nzLabelPlacement="vertical"` หรือไม่ก็ได้ ผลบนจอเหมือนกัน (แอปที่ใส่อยู่แล้วไม่เปลี่ยน)
 - ไฟล์ icon ใน `site/public/` และ `<link rel="icon">` / apple-touch-icon ใน `site/src/index.html`
 - `.ant-tag` ไม่มี margin แล้ว: demo ที่วาง tag ต่อกันต้องมี `gap` ใน container (ตรวจแล้ว `.demo-stage` ใช้ flex gap 12px)
 - ต้องโหลด Font Awesome 6 Free (solid) (ใช้วาดไอคอนใน Select, avatar, ตัวคั่น Breadcrumb ฯลฯ)
