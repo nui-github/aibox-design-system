@@ -1,12 +1,12 @@
 # สถานะ aibox-design-system เทียบ aibox-ui (ส่งให้ทีมเว็บ docs)
 
-อัปเดต: 2026-12-14 · main = `b15b6b1` · design system v0.64.3
+อัปเดต: 2026-12-14 (แก้ผลสถานะ 19/20) · main = `b15b6b1` · design system v0.64.3
 อ้างอิง: `aibox-ui-0.1.12-5a5f5ea.css` · ลำดับความจริง: Figma ก่อน แล้วค่อย aibox-ui (ถ้าสองอย่างต่างกัน ยึด Figma และบันทึกไว้)
 
 ## สรุปสั้น
 - **เท่ากับ aibox-ui หรือยัง:** เท่าแล้วเกือบทั้งหมดในส่วนที่ aibox-ui มี style ให้ เหลือความต่างที่ตั้งใจเก็บไว้ (ยึด Figma) ตามหัวข้อ "ที่ต่างโดยตั้งใจ" ด้านล่าง
-- **วัดบนอะไร:** Chromium + ng-zorro 22.1.2 เป็นหลัก (ภาพทุกหน้า demo ที่ 1440 และ 375px) สถานะ hover/focus/pressed กวาดบน 22.1.2 ครบ 17 หน้า และบน 18.2.1 กับ 21.3.3 ตัวควบคุมหลัก
-- **ยังไม่ได้วัด:** Safari, Firefox, ng-zorro 19/20 ในส่วนสถานะ และแอป Ai-BOX จริง
+- **วัดบนอะไร:** Chromium + ng-zorro 22.1.2 เป็นหลัก (ภาพทุกหน้า demo ที่ 1440 และ 375px) สถานะ hover/focus/pressed กวาดบน 22.1.2 ครบ 17 หน้า และบน 18.2.1, 19.3.1, 20.4.4, 21.3.3 ตัวควบคุมหลัก 34 ตัว (ปุ่ม, input, checkbox, radio, switch, select, tag, pagination, date/time picker; ไม่รวม Tab) ผลเหมือนกันทุกเวอร์ชัน
+- **ยังไม่ได้วัด:** Safari, Firefox และแอป Ai-BOX จริง
 
 ## ที่แก้ไปแล้ว (เรียงตามเวอร์ชัน)
 | เวอร์ชัน | เรื่อง |
@@ -24,7 +24,7 @@
 - **ตรงกัน (ต่างแค่ anti-alias ขอบ):** Button, Input, Checkbox/Radio, Switch (นอกจากข้อที่ระบุ), Tag, Pagination, Breadcrumb, Divider, Modal, Empty, Alert, Date picker, Time picker
 - **Breadcrumb:** ตัวคั่นตรงทุกพิกเซลแม้ `line-height` ใน CSS ต่างกัน (เราสืบทอดมา 22px, aibox-ui ตั้ง 1) ภาพไม่ต่าง จึงไม่แก้
 - **ไม่มีอะไรให้เทียบ (aibox-ui ไม่มี style):** Badge, Message, Drawer, Upload, Tree, Cascader, Card, Menu, Collapse, Spin, Progress, Tooltip/Dropdown (มีน้อยมาก) ส่วนนี้ยึด Figma ล้วน
-- **สถานะ hover/focus/pressed:** ตรงกับ aibox-ui ยกเว้นข้อที่ตั้งใจด้านล่าง
+- **สถานะ hover/focus/pressed:** ตรงกับ aibox-ui ยกเว้นข้อที่ตั้งใจด้านล่าง กับสีตัวอักษรของช่องค้นหาใน Select (ไม่เห็นบนจอ: เราใช้โทเค็น aibox-ui ใช้สีเริ่มต้นของ ng-zorro) และสีพื้นปุ่ม danger ตอน focus (`rgba(255,255,255,0)` กับ `rgba(0,0,0,0)` โปร่งใสทั้งคู่)
 
 ## ที่ต่างจาก aibox-ui โดยตั้งใจ (ยึด Figma หรือที่ตัดสินใจแล้ว)
 - **Switch ตอนกด/โฟกัส:** มีวงแหวน focus (aibox-ui ไม่มี) คงไว้ตามกฎ focus ring ของฟอร์ม
@@ -50,7 +50,6 @@
 ## ที่ยังไม่ได้วัด / ต้องให้คนเช็กบนเครื่องจริง
 - Safari และ Firefox (sandbox มีแค่ Chromium)
 - jsDelivr, Vercel, ฟอนต์จริง
-- ng-zorro 19.x และ 20.x ในส่วนสถานะ hover/focus/pressed (วัดสามกฎของ v0.64.x แล้วผลเหมือนกัน)
 - แอป Ai-BOX จริง: ให้ขยับเวอร์ชัน CSS ที่ปักเป็น 0.64.3
 
 ## เรื่องค้างฝั่งคน (ไม่เร่ง)
