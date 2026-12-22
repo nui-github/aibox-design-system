@@ -525,7 +525,7 @@
   --aibox-color-bg-secondary: var(--aibox-color-global-gray-100); /** Page body background color, used behind white containers to create depth */
   --aibox-color-bg-tertiary: var(--aibox-color-global-blue-100); /** Tertiary background color for highlighted sections */
   --aibox-color-bg-quaternary: var(--aibox-color-global-gray-300); /** Quaternary background color for subtle separations */
-  --aibox-color-bg-subtlest: var(--aibox-color-global-gray-80); /** Subtlest background color, a barely-there tint used for table row hover */
+  --aibox-color-bg-subtlest: var(--aibox-color-global-gray-80); /** Lightest background, lighter than bg/subtle. Generic, not tied to hover: table row hover uses it; for a stronger hover use bg/subtle or bg/secondary. */
   --aibox-color-bg-disable: var(--aibox-color-global-gray-100); /** Background color for disabled elements */
   --aibox-color-bg-main: var(--aibox-color-global-blue-900); /** Brand-colored background for primary actions and highlights */
   --aibox-color-bg-status-default: var(--aibox-color-global-gray-500); /** Default UI status background for neutral or inactive states */
